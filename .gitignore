@@ -1,2 +1,4 @@
 # Drop-in de fotos crudas
 incoming/
+shopify-theme/.env
+shopify-theme/
