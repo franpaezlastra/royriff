@@ -1,0 +1,121 @@
+{% comment %}
+  Shopify → Configuración → Notificaciones → "Factura del pedido"
+
+  ESTA ES LA CLAVE DEL FLUJO POR TRANSFERENCIA. Es el email que mandás a mano
+  desde el pedido (botón "Enviar factura") DESPUÉS de editarlo con el descuento
+  aplicado. Trae el importe final y los datos de la cuenta, así el cliente
+  transfiere el monto exacto sin ida y vuelta.
+
+  Roy Riff · ver _base.md
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importe a transferir — {{ order.name }}</title>
+</head>
+<body style="margin:0;padding:0;background:#FCF8F5;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#151515;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FCF8F5;">
+  <tr><td align="center" style="padding:0 12px;">
+    <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
+
+      <tr><td style="background:#151515;padding:28px 32px;" align="center">
+        <img src="https://cdn.shopify.com/s/files/1/0712/4742/9750/files/rr-logo-wordmark-blanco.png"
+             width="150" alt="Roy Riff" style="display:block;border:0;width:150px;height:auto;">
+      </td></tr>
+
+      <tr><td style="background:#FF460D;padding:18px 32px;" align="center">
+        <p style="margin:0;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:#FCF8F5;">
+          Este es el importe a transferir
+        </p>
+      </td></tr>
+
+      <tr><td style="background:#FFFFFF;padding:32px;">
+        <p style="margin:0 0 24px;font-size:16px;line-height:1.55;">
+          {% if customer.first_name %}{{ customer.first_name }}, ya{% else %}Ya{% endif %} está tu pedido
+          <strong>{{ order.name }}</strong> con el descuento aplicado. Transferí este importe exacto:
+        </p>
+
+        <!-- Importe destacado -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">
+          <tr><td align="center" style="background:#FED900;border:2px solid #151515;padding:26px 20px;">
+            <p style="margin:0 0 6px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:2px;color:#151515;">Importe final</p>
+            <p style="margin:0;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:42px;font-weight:bold;line-height:1;color:#151515;">
+              {{ total_price | money_without_trailing_zeros }}
+            </p>
+          </td></tr>
+        </table>
+
+        <!-- Datos de la cuenta: MP primero para que el ingreso entre al sistema de conciliación -->
+        <p style="margin:0 0 12px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:2px;color:#767873;">Transferí a Mercado Pago</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E4E5E2;margin:0 0 20px;">
+          <tr><td style="padding:16px 20px;">
+            <p style="margin:0 0 6px;font-size:15px;"><span style="color:#767873;">Alias:</span> <strong style="font-size:17px;">zohanmp</strong></p>
+            <p style="margin:0 0 6px;font-size:15px;"><span style="color:#767873;">CVU:</span> <strong>0000003100067080192009</strong></p>
+            <p style="margin:0;font-size:14px;color:#767873;">Titular: ZOHAN VENTURE S.A.S. · CUIT 33-71884288-9</p>
+          </td></tr>
+        </table>
+
+        <p style="margin:0 0 12px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:2px;color:#767873;">O a nuestra cuenta bancaria</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E4E5E2;margin:0 0 24px;">
+          <tr><td style="padding:16px 20px;">
+            <p style="margin:0 0 6px;font-size:15px;"><span style="color:#767873;">Alias:</span> <strong style="font-size:17px;">GERMEN.BONANZA.FOCO</strong></p>
+            <p style="margin:0 0 6px;font-size:15px;"><span style="color:#767873;">CBU:</span> <strong>2850140230094243944901</strong></p>
+            <p style="margin:0;font-size:14px;color:#767873;">Banco Macro · Cuenta Corriente en pesos<br>Titular: ZOHAN VENTURE S.A.S. · CUIT 33-71884288-9</p>
+          </td></tr>
+        </table>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;">
+          <tr><td style="background:#FCF8F5;border-left:4px solid #FF460D;padding:16px 20px;">
+            <p style="margin:0 0 8px;font-size:15px;line-height:1.6;">
+              <strong>Cuando transfieras, mandanos el comprobante</strong> por WhatsApp al
+              <a href="https://wa.me/5493812006514" style="color:#FF460D;font-weight:bold;text-decoration:none;">+54 381 200-6514</a>.
+            </p>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#2A2A2A;">
+              Confirmamos la acreditación y coordinamos la entrega o el retiro. Tenés 48 horas para transferir; pasado ese plazo liberamos la unidad.
+            </p>
+          </td></tr>
+        </table>
+
+        <p style="margin:0 0 12px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:2px;color:#767873;">Qué estás llevando</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          {% for line in line_items %}
+          <tr>
+            <td valign="top" style="padding:10px 0;border-bottom:1px solid #E4E5E2;">
+              <p style="margin:0;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;text-transform:uppercase;">{{ line.title }}</p>
+              {% if line.variant.title != 'Default Title' %}<p style="margin:2px 0 0;font-size:14px;color:#767873;">{{ line.variant.title }} · Cantidad: {{ line.quantity }}</p>{% endif %}
+            </td>
+            <td valign="top" align="right" style="padding:10px 0;border-bottom:1px solid #E4E5E2;white-space:nowrap;">
+              <p style="margin:0;font-size:16px;font-weight:bold;">{{ line.line_price | money_without_trailing_zeros }}</p>
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;">
+          <tr><td align="center" style="background:#151515;">
+            <a href="{{ order_status_url }}" style="display:block;padding:16px 24px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:#FCF8F5;text-decoration:none;">
+              Ver mi pedido
+            </a>
+          </td></tr>
+        </table>
+      </td></tr>
+
+      <tr><td style="background:#151515;padding:28px 32px;" align="center">
+        <p style="margin:0 0 18px;">
+          <a href="https://wa.me/5493812006514" style="color:#FF460D;font-weight:bold;text-decoration:none;font-size:15px;">WhatsApp +54 381 200-6514</a>
+          <span style="color:#767873;"> · </span>
+          <a href="mailto:info@royriff.com.ar" style="color:#FF460D;font-weight:bold;text-decoration:none;font-size:15px;">info@royriff.com.ar</a>
+        </p>
+        <p style="margin:0;font-size:12px;line-height:1.6;color:#767873;">
+          Avenida Aconquija 1727, Yerba Buena, Tucumán<br>
+          Zohan Venture S.A.S. · CUIT 33-71884288-9
+        </p>
+      </td></tr>
+
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

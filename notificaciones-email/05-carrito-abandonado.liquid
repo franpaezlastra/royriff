@@ -1,0 +1,110 @@
+{% comment %}
+  Shopify → Configuración → Notificaciones → "Pago abandonado"
+  Roy Riff · ver _base.md
+
+  Nota CRO: en ticket alto el abandono casi nunca es por olvido, es por duda.
+  Por eso este email no insiste con "volvé a comprar": ataca las tres objeciones
+  reales (precio/financiación, legalidad y confianza) y ofrece hablar con alguien.
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>¿Te quedó alguna duda?</title></head>
+<body style="margin:0;padding:0;background:#FCF8F5;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#151515;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FCF8F5;">
+  <tr><td align="center" style="padding:0 12px;">
+    <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
+
+      <tr><td style="background:#151515;padding:28px 32px;" align="center">
+        <img src="https://cdn.shopify.com/s/files/1/0712/4742/9750/files/rr-logo-wordmark-blanco.png"
+             width="150" alt="Roy Riff" style="display:block;border:0;width:150px;height:auto;">
+      </td></tr>
+
+      <tr><td style="background:#FFFFFF;padding:32px;">
+        <p style="margin:0 0 8px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;text-transform:uppercase;line-height:1;">
+          ¿Te quedó alguna duda?
+        </p>
+        <p style="margin:0 0 24px;font-size:16px;line-height:1.55;color:#2A2A2A;">
+          {% if customer.first_name %}{{ customer.first_name }}, dejaste{% else %}Dejaste{% endif %}
+          esto a mitad de camino. Es una decisión grande y está bien tomarse el tiempo.
+          Si algo no te cerró, escribinos y lo charlamos — sin vender nada.
+        </p>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">
+          {% for line in line_items %}
+          <tr>
+            <td width="88" valign="top" style="padding:12px 12px 12px 0;">
+              {% if line.image %}
+                <img src="{{ line | img_url: 'compact_cropped' }}" width="80" alt="{{ line.title | escape }}"
+                     style="display:block;border:1px solid #E4E5E2;width:80px;height:auto;">
+              {% endif %}
+            </td>
+            <td valign="top" style="padding:12px 0;border-bottom:1px solid #E4E5E2;">
+              <p style="margin:0 0 4px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:19px;font-weight:bold;text-transform:uppercase;line-height:1.1;">{{ line.title }}</p>
+              {% if line.variant.title != 'Default Title' %}<p style="margin:0 0 4px;font-size:14px;color:#767873;">{{ line.variant.title }}</p>{% endif %}
+              <p style="margin:0;font-size:17px;font-weight:bold;">{{ line.line_price | money_without_trailing_zeros }}</p>
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">
+          <tr><td align="center" style="background:#FF460D;">
+            <a href="{{ url }}" style="display:block;padding:18px 24px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:#FCF8F5;text-decoration:none;">
+              Retomar mi compra
+            </a>
+          </td></tr>
+        </table>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">
+          <tr><td align="center" style="border:2px solid #151515;">
+            <a href="https://wa.me/5493812006514?text={{ 'Hola! Tengo una duda antes de comprar' | url_encode }}"
+               style="display:block;padding:16px 24px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:#151515;text-decoration:none;">
+              Hablar con alguien del equipo
+            </a>
+          </td></tr>
+        </table>
+
+        <!-- Las tres objeciones reales -->
+        <p style="margin:0 0 14px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:2px;color:#767873;">Lo que la mayoría pregunta</p>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">
+          <tr><td style="background:#FCF8F5;border-left:4px solid #FF460D;padding:14px 18px;">
+            <p style="margin:0 0 4px;font-size:15px;font-weight:bold;">¿Puedo pagarla en cuotas?</p>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#2A2A2A;">Sí: hasta 6 cuotas sin interés con tarjeta. Pagás exactamente el precio de lista, sin recargo. Por transferencia tenés descuento.</p>
+          </td></tr>
+        </table>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">
+          <tr><td style="background:#FCF8F5;border-left:4px solid #FF460D;padding:14px 18px;">
+            <p style="margin:0 0 4px;font-size:15px;font-weight:bold;">¿Necesito patente, licencia o seguro?</p>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#2A2A2A;">No. Son EPAC legales (Decreto 196/2025): pedaleás asistido hasta 25 km/h y listo. Cero trámites.</p>
+          </td></tr>
+        </table>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          <tr><td style="background:#FCF8F5;border-left:4px solid #FF460D;padding:14px 18px;">
+            <p style="margin:0 0 4px;font-size:15px;font-weight:bold;">¿Y si se rompe algo?</p>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#2A2A2A;">2 años de garantía en el cuadro, 1 año en la parte eléctrica, service propio y repuestos en stock. Y tenés 10 días para arrepentirte.</p>
+          </td></tr>
+        </table>
+      </td></tr>
+
+      <tr><td style="background:#344648;padding:24px 32px;" align="center">
+        <p style="margin:0 0 6px;font-family:'Arial Narrow',Arial,Helvetica,sans-serif;font-size:19px;font-weight:bold;text-transform:uppercase;color:#FCF8F5;">¿Preferís probarla primero?</p>
+        <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#C7C9C4;">Si estás en Tucumán, vení al local y hacé un test ride gratis. Sin compromiso.</p>
+        <a href="https://royriff.com.ar/pages/test-ride-tucuman" style="color:#FED900;font-weight:bold;text-decoration:none;font-size:15px;">Agendar un test ride →</a>
+      </td></tr>
+
+      <tr><td style="background:#151515;padding:28px 32px;" align="center">
+        <p style="margin:0 0 18px;">
+          <a href="https://wa.me/5493812006514" style="color:#FF460D;font-weight:bold;text-decoration:none;font-size:15px;">WhatsApp +54 381 200-6514</a>
+          <span style="color:#767873;"> · </span>
+          <a href="mailto:info@royriff.com.ar" style="color:#FF460D;font-weight:bold;text-decoration:none;font-size:15px;">info@royriff.com.ar</a>
+        </p>
+        <p style="margin:0;font-size:12px;line-height:1.6;color:#767873;">Zohan Venture S.A.S. · CUIT 33-71884288-9</p>
+      </td></tr>
+
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
