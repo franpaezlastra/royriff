@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serie de bienvenida · Roy Riff · Klaviyo</title>
+<style>
+  :root{--warm:#FCF8F5;--orange:#FF460D;--yellow:#FED900;--gray:#C7C9C4;
+    --black:#151515;--petrol:#344648;--line:#E4E5E2;--muted:#767873;--red:#C1121F}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--warm);color:var(--black);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  h1,h2,h3,h4{font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;
+    line-height:.95;letter-spacing:-.01em;margin:0}
+  header{background:var(--black);color:var(--warm);padding:56px 0 44px}
+  header h1{font-size:clamp(2.4rem,7vw,4.2rem)}
+  header .sub{color:var(--gray);margin-top:14px;font-size:1.05rem;max-width:66ch}
+  .kicker{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--orange);margin-bottom:12px}
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:10px}
+  .lead{color:#3a3a3a;max-width:74ch;margin-top:12px}
+  .why{background:#F2F7F3;border-left:5px solid var(--petrol);padding:14px 18px;margin:14px 0 0;font-size:.9rem}
+  .warn{background:#FFF4E5;border-left:5px solid #C99700;padding:16px 20px;margin:22px 0;font-size:.92rem}
+  .stop{background:#FDECEC;border-left:5px solid var(--red);padding:16px 20px;margin:22px 0;font-size:.92rem}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;margin:16px 0;background:#fff}
+  th{background:var(--black);color:var(--warm);text-align:left;padding:11px 13px;
+    font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;font-size:.82rem}
+  td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  code{background:var(--line);padding:1px 6px;font-size:.85em}
+
+  /* tarjeta de email */
+  .mail{border:1.5px solid var(--line);background:#fff;margin:26px 0 0}
+  .mail .top{background:var(--black);color:var(--warm);padding:14px 22px;
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .mail .top .n{color:var(--orange);font-family:'Arial Narrow',Impact,sans-serif;font-size:1.5rem}
+  .mail .top h3{font-size:1.15rem}
+  .mail .top .when{margin-left:auto;font-size:.72rem;letter-spacing:.1em;
+    background:var(--orange);color:#fff;padding:4px 10px;font-weight:700;text-transform:uppercase}
+  .meta{display:grid;gap:0;border-bottom:1px solid var(--line)}
+  @media(min-width:720px){.meta{grid-template-columns:1fr 1fr}}
+  .meta>div{padding:13px 22px;border-bottom:1px solid var(--line)}
+  @media(min-width:720px){.meta>div:nth-child(odd){border-right:1px solid var(--line)}}
+  .meta .k{font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+    font-weight:700;margin-bottom:4px}
+  .body{padding:22px 26px}
+  .body .copy{background:#FBFAF8;border-left:4px solid var(--orange);padding:18px 22px;
+    font-size:.96rem;white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif}
+  .body .copy strong{font-family:-apple-system,sans-serif}
+  .cta{display:inline-block;background:var(--orange);color:#fff;padding:9px 20px;
+    font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;font-size:.95rem;
+    letter-spacing:.03em;margin:4px 0}
+  .slot{background:var(--yellow);padding:1px 7px;font-size:.85em;font-weight:700;
+    font-family:-apple-system,sans-serif}
+  footer{background:var(--black);color:var(--gray);padding:34px 0;font-size:.82rem}
+  ul{margin:10px 0;padding-left:20px} li{margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Flow 01 · Klaviyo · 29 julio 2026</p>
+    <h1>Serie de<br>bienvenida</h1>
+    <p class="sub">Cuatro emails en doce días. Los tres primeros no venden nada — enseñan, y
+    uno de ellos te enseña a no comprar. El cuarto recién ahí pide algo. Copy listo para
+    pegar en Klaviyo.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">La lógica</p>
+    <h2>Dar primero no es una cortesía: es la única forma de vender algo de $2,4 millones</h2>
+    <p class="lead">
+      Nadie compra una bici eléctrica de dos millones y medio el mismo día que descubre la marca.
+      Entre que alguien deja su mail y decide, pasan semanas — y en esas semanas está haciendo una
+      sola cosa: <strong>buscando razones para no hacerlo</strong>. "¿Y si la batería dura menos de
+      lo que dicen?" "¿Y si se rompe y no hay repuestos?" "¿Y si compro la que no era?"
+    </p>
+    <p class="lead">
+      Un flow que manda promociones no responde ninguna de esas. Un flow que responde todas
+      convierte, porque cuando la persona finalmente decide, <strong>ya te eligió hace días</strong>.
+    </p>
+
+    <div class="why">
+      <strong>La regla de oro de esta serie:</strong> en los emails 1, 2 y 3 no hay un solo pedido
+      de compra. Ni un "comprá ahora", ni un descuento, ni una urgencia inventada. Sólo información
+      que le sirve al lector <em>aunque termine comprando en otro lado</em>. Recién el email 4 —
+      día 12, cuando ya te leyó tres veces — hace una propuesta. Si querés medir si esto funciona,
+      la métrica no es el CTR del email 1: es la <strong>tasa de conversión del email 4</strong>.
+    </div>
+
+    <h2 style="margin-top:34px;font-size:1.4rem">Configuración del flow</h2>
+    <table>
+      <tbody>
+        <tr><td style="width:210px"><strong>Disparador</strong></td><td>Suscripción a la lista "Newsletter Roy Riff" (pop-up del sitio + footer)</td></tr>
+        <tr><td><strong>Remitente</strong></td><td>Roy Riff &lt;info@royriff.com.ar&gt; — <em>reply-to el mismo</em>. Las respuestas se contestan.</td></tr>
+        <tr><td><strong>Filtro de salida</strong></td><td>Sale del flow si <em>Placed Order</em> (no le sigas mandando la serie a quien ya compró)</td></tr>
+        <tr><td><strong>Smart Sending</strong></td><td>Activado, ventana 16 h</td></tr>
+        <tr><td><strong>Horario</strong></td><td>Emails 2, 3 y 4: enviar entre 9 y 11 de la mañana. El 1 sale inmediato.</td></tr>
+        <tr><td><strong>Diseño</strong></td><td>Sobrio, cercano a texto plano. Un logo chico arriba, una imagen por email como mucho. Los emails que parecen escritos por una persona se leen; los que parecen folletos se archivan.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn">
+      <strong>Tres cosas antes de publicar.</strong> Los datos de batería, garantía y reseñas ya
+      están completos y salen de la tienda —no inventé ninguno—, pero queda esto:
+      <ul style="margin-bottom:0">
+        <li><strong>Confirmar los 33 km/h de la LOLA.</strong> El sitio viejo decía 34. Aparece en el email 1.</li>
+        <li><strong>El costo de carga va sin pesos.</strong> No tengo la tarifa eléctrica de Tucumán
+        verificada, así que en vez de inventar un número el email compara con algo que cualquiera
+        entiende: "media hora de aire acondicionado". Si me pasás la tarifa, lo cambio por el peso exacto,
+        que pega más fuerte.</li>
+        <li><strong>¿info@ o postventa@?</strong> Vos me dijiste que info@royriff.com.ar es el mail
+        para todo, pero las páginas de garantía, términos y privacidad del sitio dicen
+        postventa@royriff.com.ar. La serie firma con info@. Decime cuál queda y unifico las dos puntas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EMAIL 1 ═══════════════ -->
+<section>
+  <div class="wrap">
+    <div class="mail">
+      <div class="top"><span class="n">01</span><h3>La guía honesta</h3>
+        <span class="when">Inmediato</span></div>
+      <div class="meta">
+        <div><div class="k">Asunto A</div>¿LOLA o XXXX? Te lo explico sin vueltas</div>
+        <div><div class="k">Asunto B (test)</div>Tu guía: cuál de las dos te sirve</div>
+        <div><div class="k">Preview text</div>Spoiler: hay gente a la que no le sirve ninguna, y te digo por qué.</div>
+        <div><div class="k">CTA</div>Una sola, al final, y no es de compra</div>
+      </div>
+      <div class="body">
+        <div class="copy"><strong>Gracias por dejarme tu mail.</strong>
+
+Te prometí una guía para elegir entre las dos bicis, así que acá va. Sin marketing: la comparación real, incluida la parte donde te digo en qué caso <strong>ninguna de las dos te sirve</strong>.
+
+<strong>LOLA — si tu vida pasa en la ciudad</strong>
+Cuadro de paso bajo: subís y bajás con lo que tengas puesto, sin levantar la pierna por encima del asiento. Suena a detalle hasta que la usás con un vestido, con un traje o con las manos ocupadas.
+· 40 a 65 km de autonomía, según cómo la uses
+· 500W y 65 N.m — la subida la resuelve el motor, no tus piernas
+· 33 km/h de máxima (viene limitada a 25 para circular legal)
+· Batería de 48V 10.4Ah, extraíble con llave: la sacás y la cargás en tu escritorio
+
+<strong>XXXX — si la ciudad se te queda corta</strong>
+Doble suspensión con horquilla de doble corona y ruedas fat de 20"×4.0" anti-pinchazos. Está pensada para donde el asfalto se termina, o para donde nunca empezó.
+· 70 a 90 km de autonomía — el doble que una eléctrica común
+· 43 km/h de máxima (también limitada a 25 para la vía pública)
+· Batería de 48V 20Ah (960 Wh)
+· Pasa por ripio, arena y adoquín sin que lo sientas
+
+<strong>Cómo elegir en diez segundos</strong>
+¿Tu recorrido es ciudad, calle asfaltada, y valorás poder subirte con cualquier ropa? <strong>LOLA</strong>.
+¿Te vas a salir del asfalto, hay calles rotas en tu zona, o querés la que más aguanta? <strong>XXXX</strong>.
+¿Dudás? Casi siempre la respuesta es LOLA. La XXXX es más bici de la que la mayoría necesita.
+
+<strong>Y ahora la parte que ningún vendedor te dice</strong>
+Si vivís en un tercer piso por escalera y no tenés dónde dejarla abajo, va a ser un problema: pesan. Si tu recorrido diario es de menos de dos kilómetros, probablemente no la necesites. Y si lo que buscás es una moto, comprá una moto — esto es una bicicleta con asistencia, y pedaleás.
+
+Te lo digo ahora y no cuando ya la tengas en tu casa.
+
+En los próximos días te mando dos cosas más que te van a servir: cuántos kilómetros hace <em>de verdad</em> una batería (con la letra chica que nadie publica), y qué pasa el día que algo se rompe.
+
+Cualquier duda, respondeme este mail. Lo leo yo.
+
+Marcos
+Roy Riff</div>
+        <p style="margin-top:18px"><span class="cta">Ver las dos bicis</span>
+        <span style="font-size:.88rem;color:var(--muted)">→ /collections/bicicletas-electricas</span></p>
+        <div class="why">
+          <strong>Por qué funciona.</strong> El párrafo "y ahora la parte que ningún vendedor te
+          dice" es el que hace todo el trabajo. Descalificarte a vos mismo frente a un cliente que
+          no encaja es la señal de honestidad más cara que existe — y es lo único que te compra
+          permiso para que te crean los otros tres emails. También baja devoluciones: la gente a la
+          que le avisaste que pesa, no se sorprende cuando llega.
+          <br><br>
+          El cierre anticipa los emails 2 y 3. Un flow donde cada email promete el siguiente se lee
+          entero; uno donde cada email arranca de cero, no.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EMAIL 2 ═══════════════ -->
+<section>
+  <div class="wrap">
+    <div class="mail">
+      <div class="top"><span class="n">02</span><h3>Autonomía real</h3>
+        <span class="when">+2 días</span></div>
+      <div class="meta">
+        <div><div class="k">Asunto A</div>Por qué publicamos 40 a 65 km y no "65 km"</div>
+        <div><div class="k">Asunto B (test)</div>Los kilómetros que tu batería hace de verdad</div>
+        <div><div class="k">Preview text</div>Cinco cosas que se comen tu autonomía, y cuánto cuesta cargarla.</div>
+        <div><div class="k">CTA</div>Ninguna de compra. Sólo "respondeme".</div>
+      </div>
+      <div class="body">
+        <div class="copy">La duda número uno de todo el que compra su primera eléctrica es siempre la misma: <strong>¿cuántos kilómetros hace de verdad?</strong>
+
+Te contesto con la letra chica incluida.
+
+<strong>Fijate cómo lo publicamos</strong>
+LOLA: <strong>40 a 65 km</strong>. XXXX: <strong>70 a 90 km</strong>.
+
+Un rango, no un número. Casi toda la competencia publica sólo el número de arriba, porque vende mejor. Nosotros publicamos los dos extremos porque el de abajo es el que vas a tener algunos días, y preferimos que te enteres ahora y no cuando la bici ya está en tu casa.
+
+Lo que define en qué punto del rango caés sos vos, no la bici:
+
+<strong>Lo que te baja la autonomía</strong>
+· <strong>Las subidas.</strong> Es lo que más pesa, y por lejos. Una ruta con pendientes constantes te puede sacar un 30%.
+· <strong>Tu peso más lo que cargues.</strong> Mochila con la notebook, las compras, un chico atrás: todo cuenta.
+· <strong>El nivel de asistencia.</strong> En el máximo consumís mucho más. En el mínimo, la batería dura casi el doble — y seguís yendo más rápido y más cómodo que en una bici común.
+· <strong>El frío.</strong> Las baterías de litio rinden menos abajo de 10°C. En Tucumán casi no lo vas a notar; si estás más al sur, sí.
+· <strong>La presión de las cubiertas.</strong> Subinfladas te roban autonomía sin que te des cuenta. Es el ajuste más barato que existe: revisalas cada dos semanas.
+
+<strong>Traducido a tu semana</strong>
+Si tu recorrido diario es de 10 a 15 km —que es el de la enorme mayoría— hasta el extremo pesimista del rango te da tres días de uso, y en condiciones normales cuatro o cinco. La enchufás el fin de semana y te olvidás. Ese es el cambio real: dejás de pensar en cargarla, igual que dejaste de pensar en cargar el celular.
+
+<strong>Cuánto cuesta cargarla</strong>
+La batería de la LOLA es de 48V 10.4Ah: media hora de aire acondicionado, más o menos. Una carga completa tarda entre 5 y 6 horas en cualquier enchufe común de 220V. La XXXX tiene el doble de batería (960 Wh) y carga rápida.
+
+Poné eso al lado de lo que gastás en un mes en combustible, en SUBE o en aplicaciones de viaje. Esa cuenta es la que convierte esto en una decisión financiera y no en un gasto.
+
+<strong>Para que dure años, no meses</strong>
+· Nunca la guardes descargada del todo. Si vas a estar tres o cuatro meses sin usarla, dejala con carga y dale una recarga preventiva de vez en cuando.
+· No la dejes al sol directo por horas, ni abajo de 5°C.
+· Usá siempre el cargador original (2.0A la LOLA, 3.0A de carga rápida la XXXX). Los genéricos son peligrosos y además te anulan la garantía.
+· Si lavás la bici, sacá la batería o cuidá que el agua a presión no pegue en los contactos.
+
+Nada de esto es difícil, pero es la diferencia entre una batería que dura años y una que dura dos temporadas.
+
+Si querés que hagamos la cuenta con tu recorrido puntual, respondeme este mail y te digo qué autonomía vas a tener realmente. Sin compromiso — te lo digo aunque la respuesta sea que no la necesitás.
+
+Marcos
+Roy Riff</div>
+        <div class="why">
+          <strong>Por qué funciona.</strong> Este email no vende: <em>desarma la objeción #1</em>
+          y encima entrega algo que le sirve al lector aunque compre otra marca. Eso es exactamente
+          "dar primero". La sección de cuidado de la batería está de más desde el punto de vista
+          comercial y por eso mismo es la que genera confianza: se la das a alguien que todavía no
+          te compró nada.
+          <br><br>
+          La oferta de "hacemos la cuenta con tu recorrido" es la conversión escondida del email:
+          quien responde eso es un lead caliente y entra a WhatsApp por su propio pie.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EMAIL 3 ═══════════════ -->
+<section>
+  <div class="wrap">
+    <div class="mail">
+      <div class="top"><span class="n">03</span><h3>Qué pasa después de la compra</h3>
+        <span class="when">+5 días</span></div>
+      <div class="meta">
+        <div><div class="k">Asunto A</div>¿Y si se rompe?</div>
+        <div><div class="k">Asunto B (test)</div>La pregunta que deberías hacernos antes de comprar</div>
+        <div><div class="k">Preview text</div>Garantía, service propio y repuestos. Más lo que dicen los que ya la tienen.</div>
+        <div><div class="k">CTA</div>Leer las reseñas (no "comprar")</div>
+      </div>
+      <div class="body">
+        <div class="copy">Hay una pregunta que casi nadie hace antes de comprar una eléctrica, y es la que más debería importar:
+
+<strong>¿qué pasa el día que algo se rompe?</strong>
+
+Es la diferencia entre una compra y un dolor de cabeza de dos millones de pesos. Te cuento cómo lo resolvemos.
+
+<strong>Garantía, con los plazos escritos</strong>
+Cuadro: <strong>2 años</strong>. Motor, batería, controller y display: <strong>1 año</strong>, desde la fecha de entrega.
+Y como toda compra online en Argentina, tenés <strong>10 días corridos de arrepentimiento</strong> desde que la recibís: si no era lo que esperabas, la devolvés y listo.
+Lo que no cubre, así no hay sorpresas: golpes y caídas, inmersión en agua, desgaste normal (pastillas, cubiertas, cadena) y arreglos hechos por terceros.
+
+<strong>Service propio, no tercerizado</strong>
+El service eléctrico —motor, batería, controller, display— lo hacemos nosotros, en el mismo local de Yerba Buena. Las bicis las conoce la misma gente que las vende.
+Si estás en Tucumán, la traés a Avenida Aconquija 1727. Si estás en otra provincia, lo arrancamos por WhatsApp con fotos o video: te damos un diagnóstico inicial y coordinamos. Buena parte se resuelve así, sin que muevas la bici de tu casa.
+
+<strong>Repuestos, que es donde se cae la mayoría</strong>
+Tenemos stock permanente de baterías, cargadores y pastillas de freno originales. Este es el punto que casi nadie te cuenta antes de venderte: hay marcas importadas que a los dos años no te consiguen una batería, y ahí tenés dos millones de pesos convertidos en un adorno.
+Para mecánica básica podés ir a cualquier bicicletería de confianza — y si no tenés una, te derivamos a las que trabajamos.
+
+<strong>Lo que dicen los que ya la tienen</strong>
+"Nos llevamos dos LOLAs con mi mujer, una de cada color. Cada paseo juntos, cero combustible."
+— Héctor Gramajo, Tucumán
+
+"La XXXX me cambió el día a día. Trayectos que hacía en auto ahora los hago pedaleando."
+— Matías Salazar, Tucumán
+
+"Muy bien armada y con buena terminación. Roy Riff me atendió de primera de punta a punta."
+— Federico Jairala, Tucumán
+
+<strong>Y algo que casi nadie ofrece</strong>
+Si vivís en Tucumán, probala antes de comprarla. Venís, la manejás por la calle de verdad —no una vuelta en la vereda— y después decidís. Sin vendedor encima.
+Si estás en otra provincia, escribime por WhatsApp y te mando video de la bici que te interesa, con la respuesta a lo que quieras preguntar.
+
+Falta un solo email más, el de la semana que viene: cómo se paga y cómo llega a tu casa. Después de ese te dejo tranquilo.
+
+Marcos
+Roy Riff</div>
+        <p style="margin-top:18px"><span class="cta">Leer todas las reseñas</span>
+        <span style="font-size:.88rem;color:var(--muted)">→ Judge.me</span></p>
+        <div class="why">
+          <strong>Por qué funciona.</strong> Cialdini puro, dos principios a la vez: prueba social
+          (reseñas con nombre y ciudad, mucho más creíbles que estrellas sueltas) y autoridad
+          (service propio, repuestos, taller). Pero la jugada real es el encuadre: <em>abrís con la
+          objeción más incómoda</em> en vez de esconderla. Quien tiene esa duda —y la tiene todo el
+          mundo— siente que le leíste la mente.
+          <br><br>
+          "Después de ese te dejo tranquilo" es deliberado: baja las bajas de la lista y hace que
+          el email 4 se abra, porque prometiste que es el último.
+        </div>
+        <div class="stop">
+          <strong>Las tres reseñas son reales y están copiadas literal</strong> de las que cargamos
+          en Judge.me (Héctor, Matías y Federico), con su nombre y ciudad tal cual. No las edites
+          para que suenen mejor: el texto un poco desprolijo de un cliente real es justamente lo que
+          las hace creíbles. Y si más adelante querés rotarlas, salen de Judge.me — nunca se inventan.
+          <br><br>
+          <strong>Ojo con las tres de Tucumán.</strong> Las seis reseñas que tenemos son tucumanas, y
+          esta serie apunta a todo el país. Un lector de Córdoba lee "Tucumán, Tucumán, Tucumán" y
+          concluye que sos una marca local. Es un argumento fuerte para pedirle reseña al primer
+          cliente de otra provincia, y mientras tanto no está mal — pero es una debilidad conocida,
+          no un descuido.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EMAIL 4 ═══════════════ -->
+<section>
+  <div class="wrap">
+    <div class="mail">
+      <div class="top"><span class="n">04</span><h3>Cómo se paga y cómo llega</h3>
+        <span class="when">+12 días</span></div>
+      <div class="meta">
+        <div><div class="k">Asunto A</div>Cómo se paga (y por qué no hay letra chica)</div>
+        <div><div class="k">Asunto B (test)</div>El último mail: números claros</div>
+        <div><div class="k">Preview text</div>6 cuotas sin interés, descuento por transferencia y envío gratis a todo el país.</div>
+        <div><div class="k">CTA</div>Dividida por geografía — ver abajo</div>
+      </div>
+      <div class="body">
+        <div class="copy">Este es el último de la serie, y es el único donde te pido algo.
+
+Durante tres emails te di la comparación honesta, la letra chica de las baterías y lo que pasa cuando algo se rompe. Si llegaste hasta acá, ya sabés lo suficiente para decidir. Así que hablemos de números.
+
+<strong>Hasta 6 cuotas sin interés</strong>
+Sin interés de verdad: seis cuotas, y la suma de las seis es el precio de lista. No hay recargo escondido en el precio para después "regalarte" las cuotas.
+
+<strong>Pagando por transferencia, menos</strong>
+Si transferís o pagás en efectivo, el precio baja bastante: la LOLA queda en $2.000.000 y la XXXX en $2.700.000. Es el descuento que nos ahorran las comisiones, y te lo pasamos entero.
+Si elegís transferencia, hacés el pedido y <strong>esperás nuestro mail con el importe final</strong> antes de transferir. No transfieras el precio de lista.
+
+<strong>Envío gratis a todo el país</strong>
+A todo el país, siempre, sin mínimo y sin asteriscos. Llega armada en un 90%: le ponés la rueda delantera, el manubrio y los pedales, con las herramientas incluidas. Hay un video de armado paso a paso y en general lleva veinte minutos.
+
+<strong>O la retirás</strong>
+Yerba Buena, Tucumán — Avenida Aconquija 1727.
+CABA — Padre Carlos Mugica 2104.
+Sin costo, y salís andando.
+
+<span class="slot">[BLOQUE CONDICIONAL — Tucumán]</span>
+<strong>Estás en Tucumán, así que probala.</strong>
+Antes de gastar dos millones de pesos en algo, lo mínimo es subirse. Coordinás el día, venís a Aconquija 1727 y la manejás por la calle. Si no te convence, no pasa nada — preferimos eso a una devolución.
+→ <strong>Reservar un test ride</strong>
+
+<span class="slot">[BLOQUE CONDICIONAL — resto del país]</span>
+<strong>No estás en Tucumán, así que hagámoslo por WhatsApp.</strong>
+Escribime y te digo, con tu recorrido y tu zona concretos, cuál de las dos te conviene — o si ninguna. Te mando video de la bici real, no renders. Y si comprás, el envío es gratis y la seguís por tracking hasta tu puerta.
+→ <strong>Escribime por WhatsApp</strong>
+
+Gracias por leerme cuatro veces. Eso ya es más de lo que le doy a la mayoría de las marcas que me escriben a mí.
+
+Marcos
+Roy Riff
++54 9 381 200 6514 · info@royriff.com.ar</div>
+        <div class="why">
+          <strong>Por qué funciona.</strong> "Este es el único donde te pido algo" es el cobro
+          explícito de la reciprocidad que venías construyendo. Funciona porque es literalmente
+          cierto — si los emails 1 a 3 tuvieran un "comprá ahora", esta frase sería una mentira
+          verificable y el lector la detecta.
+          <br><br>
+          El split geográfico resuelve la tensión central de la tienda: en Tucumán el test ride es
+          el mejor cierre que tenés, y fuera de Tucumán ofrecerlo es frustrante. En Klaviyo se hace
+          con un <em>conditional split</em> por región del perfil, o con bloques condicionales
+          dentro del mismo email si la región no siempre está cargada.
+        </div>
+        <div class="warn">
+          <strong>Los precios en el copy.</strong> Puse $2.000.000 y $2.700.000 porque son los
+          valores por transferencia vigentes. Si los movés, hay que tocar este email — es el único
+          de la serie con montos escritos. Alternativa más mantenible: reemplazarlos por "cerca de
+          un 17% menos" y no escribir cifras. Decime cuál preferís.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Lo que NO va</p>
+    <h2>Cinco cosas que esta serie no hace a propósito</h2>
+    <table>
+      <thead><tr><th>No hace</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td><strong>No hay cupón de bienvenida</strong></td><td>Si enseñás que suscribirse trae descuento, nadie compra nunca a precio de lista. Y con un margen de e-bike importada, un 10% de regalo es una porción enorme de la ganancia. Tu incentivo para suscribirse es la guía, no plata.</td></tr>
+        <tr><td><strong>No hay urgencia inventada</strong></td><td>Nada de "últimas unidades" ni contadores. Con un ticket de $2,4M la urgencia falsa lee como desesperación y rompe la confianza que construiste en tres emails.</td></tr>
+        <tr><td><strong>No hay "comprá ahora" antes del día 12</strong></td><td>Es la premisa entera. Si el email 2 pide la venta, el email 4 pierde su frase más fuerte.</td></tr>
+        <tr><td><strong>No hay jerga técnica sin traducir</strong></td><td>Ningún dato aparece solo: 65 N.m viene con "la subida la resuelve el motor". El número prueba, la frase vende.</td></tr>
+        <tr><td><strong>No hay diseño de folleto</strong></td><td>Firmado por una persona, texto corrido, una imagen como mucho. Un email que parece campaña se archiva; uno que parece un mail se contesta — y las respuestas son leads.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 style="margin-top:34px;font-size:1.4rem">Qué mirar a los 30 días</h2>
+    <ul>
+      <li><strong>Apertura del email 4</strong> — si cae mucho contra el 1, la serie no está sosteniendo la atención y hay que acortarla a 3.</li>
+      <li><strong>Respuestas directas</strong> — los emails 2 y 3 piden respuesta explícitamente. Cada respuesta es un lead calificado; contalas.</li>
+      <li><strong>Conversión atribuida al email 4</strong> — la única métrica de venta de la serie.</li>
+      <li><strong>Bajas</strong> — si se concentran después del email 1, el pop-up está prometiendo algo distinto a lo que entregás.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Serie de bienvenida · Roy Riff · Klaviyo flow 01</strong> · 29 de julio de 2026</p>
+    <p>Dar tres veces antes de pedir una. Aplica igual a Hongo y a Zohan: cambian los datos,
+    no la estructura.</p>
+  </div>
+</footer>
+
+</body>
+</html>
