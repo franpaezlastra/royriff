@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replanteo de contenido · Roy Riff</title>
+<style>
+  :root{--warm:#FCF8F5;--orange:#FF460D;--yellow:#FED900;--gray:#C7C9C4;
+    --black:#151515;--petrol:#344648;--line:#E4E5E2;--muted:#767873;--red:#C1121F}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--warm);color:var(--black);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  h1,h2,h3,h4{font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;
+    line-height:.95;letter-spacing:-.01em;margin:0}
+  header{background:var(--black);color:var(--warm);padding:56px 0 44px}
+  header h1{font-size:clamp(2.4rem,7vw,4.2rem)}
+  header .sub{color:var(--gray);margin-top:14px;font-size:1.05rem;max-width:66ch}
+  .kicker{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--orange);margin-bottom:12px}
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:10px}
+  .lead{color:#3a3a3a;max-width:74ch;margin-top:12px}
+  .ab{display:grid;gap:0;margin:20px 0;border:1.5px solid var(--line);background:#fff}
+  @media(min-width:780px){.ab{grid-template-columns:1fr 1fr}}
+  .ab>div{padding:20px 22px}
+  .ab .antes{background:#FBF6F6;border-right:1px solid var(--line)}
+  .lbl{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    margin-bottom:10px;display:block}
+  .lbl.a{color:var(--red)} .lbl.d{color:var(--petrol)}
+  .ab p{margin:0 0 10px}
+  .ab .big{font-family:'Arial Narrow',Impact,sans-serif;font-size:1.6rem;text-transform:uppercase;line-height:1.05}
+  .ab ul{margin:8px 0 0;padding-left:18px;font-size:.94rem}
+  .ab li{margin-bottom:6px}
+  .ubi{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--black);color:var(--warm);padding:5px 12px;display:inline-block;margin:26px 0 0}
+  .why{background:#F2F7F3;border-left:5px solid var(--petrol);padding:14px 18px;margin:10px 0 0;font-size:.9rem}
+  .warn{background:#FFF4E5;border-left:5px solid #C99700;padding:16px 20px;margin:22px 0;font-size:.92rem}
+  .stop{background:#FDECEC;border-left:5px solid var(--red);padding:16px 20px;margin:22px 0;font-size:.92rem}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;margin:16px 0;background:#fff}
+  th{background:var(--black);color:var(--warm);text-align:left;padding:11px 13px;
+    font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;font-size:.82rem}
+  td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  code{background:var(--line);padding:1px 6px;font-size:.85em}
+  footer{background:var(--black);color:var(--gray);padding:34px 0;font-size:.82rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Replanteo de contenido · 29 julio 2026</p>
+    <h1>De "es legal"<br>a "es tuyo"</h1>
+    <p class="sub">Copy nuevo para todo el sitio, con la independencia como promesa central y los
+    atributos técnicos como prueba. La legalidad no desaparece: baja de titular a respaldo.
+    Nada se aplica hasta que apruebes.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">El criterio</p>
+    <h2>Por qué la legalidad baja pero no se va</h2>
+    <p class="lead">
+      "Sin patente, sin seguro, sin licencia" no hace que nadie quiera una bici. Es un
+      <strong>removedor de objeción</strong>, no un motor de deseo — como los airbags en un auto:
+      no te lo hacen comprar, pero si no sabés si los tiene, no cerrás.
+    </p>
+    <p class="lead">
+      La prueba está en tus propios datos: <em>"¿necesito registro o licencia?"</em> era la
+      <strong>pregunta #1 del FAQ de las dos bicis</strong> en el sitio viejo. La duda existe.
+      Lo que estaba mal era darle el lugar del titular.
+    </p>
+    <table>
+      <thead><tr><th>Dónde estaba</th><th>Dónde va ahora</th></tr></thead>
+      <tbody>
+        <tr><td>Overline del hero</td><td>Sale. Lo reemplaza la promesa + alcance nacional.</td></tr>
+        <tr><td>Overline del PDP</td><td>Sale.</td></tr>
+        <tr><td>Badge junto al precio</td><td>Baja al final de la ficha técnica, como una fila más.</td></tr>
+        <tr><td>Highlights del producto</td><td>Sale. Los 4 highlights pasan a ser atributos técnicos.</td></tr>
+        <tr><td>FAQ pregunta #1</td><td>Baja a la #4. Arriba va autonomía, que es la duda real.</td></tr>
+        <tr><td><strong>Meta description (SEO)</strong></td><td><strong>SE QUEDA.</strong> Ver abajo.</td></tr>
+      </tbody>
+    </table>
+    <div class="warn">
+      <strong>La excepción: SEO.</strong> "Bicicleta eléctrica sin licencia" y "sin patente" son
+      <em>búsquedas reales</em> que hace la gente. En el copy visible molestan; en el
+      <code>meta description</code> capturan intención de búsqueda. Se mantienen ahí, donde
+      trabajan sin ocupar el lugar del argumento de venta.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">La arquitectura nueva</p>
+    <h2>Promesa → prueba → respaldo</h2>
+    <p class="lead">Cada atributo técnico deja de ser un dato suelto y pasa a ser la
+    <strong>evidencia</strong> de la promesa. Ese es el cambio estructural.</p>
+    <table>
+      <thead><tr><th>La promesa (lo que se siente)</th><th>La prueba (el dato que la sostiene)</th></tr></thead>
+      <tbody>
+        <tr><td>Salís cuando querés, llegás cuando dijiste</td><td>500W · 65 N.m de torque</td></tr>
+        <tr><td>Dejás de mirar el indicador de batería</td><td>65 km (LOLA) · 90 km (XXXX)</td></tr>
+        <tr><td>La cargás donde estés, no donde puedas</td><td>Batería extraíble con llave</td></tr>
+        <tr><td>Los pozos dejan de existir</td><td>Doble suspensión · fat 20"×4.0"</td></tr>
+        <tr><td>Frena de verdad, también con lluvia</td><td>Discos hidráulicos F/R · IP65</td></tr>
+        <tr><td>Y nadie te pide nada</td><td><em>(acá, al final, la legalidad)</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">1 · Home</p>
+    <h2>Hero</h2>
+
+    <span class="ubi">Overline</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span><p class="big">E-bikes legales · Envío gratis a todo el país</p></div>
+      <div><span class="lbl d">Después</span><p class="big">Movilidad eléctrica · Envío gratis a todo el país</p>
+        <div class="why">Mantiene el alcance nacional (que sí importa) y cambia la categoría: de "bici legal" a "movilidad eléctrica", que es la categoría aspiracional donde querés jugar.</div>
+      </div>
+    </div>
+
+    <span class="ubi">Título</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span><p class="big">MOVÉTE <em>distinto</em></p></div>
+      <div><span class="lbl d">Después</span><p class="big">MOVÉTE <em>distinto</em></p>
+        <div class="why">No se toca. Es la firma de la marca y funciona.</div>
+      </div>
+    </div>
+
+    <span class="ubi">Bajada</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <p>"La ciudad no se mira desde la ventanilla del bondi. Se recorre. Bicis eléctricas legales, sin patente, sin seguro, sin licencia."</p>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <p><strong>"El tráfico decide a qué hora salís. La nafta decide cuánto gastás. El bondi decide por dónde. Elegí vos."</strong></p>
+        <div class="why">Tres enemigos concretos y una salida. Es la promesa de independencia en cuatro frases, sin nombrar el producto ni una sola spec. El "elegí vos" es el remate que conecta con "tu camino, tus reglas".</div>
+      </div>
+    </div>
+
+    <span class="ubi">Banda de statement</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span><p class="big">No sigas la ciudad. <em>recorrela</em></p></div>
+      <div><span class="lbl d">Después</span><p class="big">Tu camino. <em>tus reglas</em></p>
+        <div class="why">Frase del manual de marca que hoy no está en el sitio. Es literalmente la promesa elegida.</div>
+      </div>
+    </div>
+
+    <span class="ubi">Bloque "Por qué Roy Riff"</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <ul>
+          <li><strong>SIN PATENTE NI LICENCIA</strong> — Legales EPAC (Decreto 196/2025)…</li>
+          <li><strong>CARGÁS Y LISTO</strong> — Enchufala como al celular…</li>
+          <li><strong>SERVICE EN TUCUMÁN</strong> — Showroom, taller y repuestos…</li>
+          <li><strong>EN CUOTAS</strong> — Con tarjeta vía Mercado Pago…</li>
+        </ul>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <ul>
+          <li><strong>HASTA 90 KM POR CARGA</strong> — Dejás de calcular si llegás. Salís y volvés sin pensarlo.</li>
+          <li><strong>500W QUE SE NOTAN</strong> — 65 N.m de torque: arranca en el semáforo y sube sin que la ayudes.</li>
+          <li><strong>LA CARGÁS DONDE ESTÉS</strong> — Batería extraíble con llave. En tu escritorio, no en la vereda. Centavos por carga.</li>
+          <li><strong>Y NO LE PEDÍS PERMISO A NADIE</strong> — Sin patente, sin seguro, sin licencia. Legal en todo el país.</li>
+        </ul>
+        <div class="why">Los tres primeros son atributos técnicos convertidos en beneficio de independencia. La legalidad queda de cuarta y con el tono de remate, no de argumento principal. El service se mueve al bloque de confianza, que es donde corresponde.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">2 · LOLA</p>
+    <h2>Ficha de producto</h2>
+
+    <span class="ubi">Overline</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span><p class="big">E-bike legal · Envío gratis a todo el país</p></div>
+      <div><span class="lbl d">Después</span><p class="big">Urbana · Envío gratis a todo el país</p></div>
+    </div>
+
+    <span class="ubi">Hook (metafield <code>rr_hook_h2</code>)</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <p>"El tráfico decide a qué hora llegás. El precio de la nafta decide cuánto gastás. ¿Quién maneja tu vida?"</p>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <p><strong>"Salís cuando querés. Llegás cuando dijiste. Y estacionás en la puerta."</strong></p>
+        <div class="why">El hook viejo era bueno, pero su idea sube al hero de la home (es de marca, no de producto). Acá va la versión concreta y urbana: tres momentos del día en los que se siente la independencia.</div>
+      </div>
+    </div>
+
+    <span class="ubi">Highlights (metafield <code>rr_highlights</code>)</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <ul>
+          <li>Autonomía: 40 - 65 km (Batería 48V 10.4Ah extraíble)</li>
+          <li>Motor: 500W High Torque (Legal EPAC)</li>
+          <li>Frenos a disco hidráulicos delantero y trasero</li>
+          <li>Display LCD con puerto de carga USB</li>
+        </ul>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <ul>
+          <li><strong>65 km por carga</strong> — una semana de ciudad sin enchufarla</li>
+          <li><strong>500W y 65 N.m</strong> — arranca en el semáforo y sube sin que la ayudes</li>
+          <li><strong>Batería extraíble con llave</strong> — la cargás en tu escritorio</li>
+          <li><strong>Frenos hidráulicos</strong> — frenan de verdad, también con lluvia</li>
+        </ul>
+        <div class="why">Mismos datos, pero cada uno dice qué significa para tu día. Sale "Legal EPAC" del renglón del motor. El puerto USB baja a la ficha técnica: es simpático, no decisivo.</div>
+      </div>
+    </div>
+
+    <span class="ubi">Descripción</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <p>"Olvídate del tráfico y llegá fresco a tu destino. LOLA fusiona la estética clásica de una Cruiser con la potencia eléctrica moderna: cuadro de paso bajo (Step-Through), motor 500W con 65 N.m de torque y frenos a disco hidráulicos. <strong>Legal EPAC: sin patente, sin seguro, sin licencia.</strong>"</p>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <p>"La ciudad deja de ser algo que atravesás y pasa a ser algo que recorrés. La LOLA tiene el cuadro de paso bajo de una cruiser clásica —subís y bajás con lo que tengas puesto— y un motor de 500W con 65 N.m que resuelve las subidas por vos. 65 km de autonomía: salís el lunes y la enchufás el viernes."</p>
+        <div class="why">Abre con la vida que desbloquea, sigue con los dos atributos que la prueban, cierra con el dato que más tranquiliza. Cero legalidad en el cuerpo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">3 · XXXX</p>
+    <h2>Ficha de producto</h2>
+
+    <div class="stop">
+      <strong>Acá hago una excepción y quiero que la apruebes explícitamente.</strong>
+      La XXXX <em>parece una moto</em> — es lo más aspiracional que tenés y tu mayor activo de
+      deseo. Pero es exactamente eso lo que dispara la duda: "¿esto necesita registro?".
+      En esta ficha la legalidad <strong>no la escondo</strong>: la uso como remate del argumento,
+      porque ahí potencia el deseo en vez de competir con él.
+    </div>
+
+    <span class="ubi">Hook</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <p>"Autonomía extrema (90 km), doble suspensión. Dominá cualquier terreno."</p>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <p><strong>"Parece una moto. Se siente como una moto. Y no te pide nada."</strong></p>
+        <div class="why">El hook viejo abría con specs, que es justo lo que el manual de marca prohíbe. Este vende el deseo (parece una moto), lo confirma (se siente) y desactiva la objeción en el mismo golpe — sin sonar a trámite.</div>
+      </div>
+    </div>
+
+    <span class="ubi">Highlights</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <ul>
+          <li>Autonomía bestial: 70 - 90 km (Batería 48V 20Ah · 960Wh)</li>
+          <li>Estilo moto: asiento largo y doble suspensión de corona</li>
+          <li>Todoterreno: fat tires 20" x 4.0" anti-pinchazos</li>
+          <li>Frenos hidráulicos de alto rendimiento</li>
+        </ul>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <ul>
+          <li><strong>90 km por carga</strong> — el doble que una e-bike común. 960Wh de batería.</li>
+          <li><strong>Doble suspensión de moto</strong> — horquilla de doble corona: los pozos dejan de existir</li>
+          <li><strong>Fat 20"×4.0" anti-pinchazos</strong> — arena, tierra, adoquín, lo que se te cruce</li>
+          <li><strong>500W con 48V</strong> — no bajás en ninguna subida</li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="ubi">Descripción</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <p>"Tu expedición empieza donde termina el asfalto. […] Parece una moto, pero es legalmente una bicicleta (EPAC)."</p>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <p>"Donde termina el asfalto empieza lo tuyo. La XXXX monta 960Wh de batería —el doble que una e-bike común— para 90 km sin mirar el indicador, doble suspensión de corona que borra los pozos, y fat tires de 4 pulgadas que se bancan arena, tierra y adoquín. Parece una moto y se siente como una moto. La diferencia es que no te pide patente, ni seguro, ni licencia."</p>
+        <div class="why">Misma información que antes, pero la legalidad deja de ser una aclaración entre paréntesis y se convierte en el cierre triunfal.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">4 · Resto del sitio</p>
+    <h2>Colección, FAQ y SEO</h2>
+
+    <span class="ubi">Descripción de la colección</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <p>"E-bikes urbanas y todoterreno, 100% legales (EPAC, Decreto 196/2025). Sin patente, sin seguro, sin licencia."</p>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <p>"Dos formas de dejar de depender del tráfico: una para la ciudad, otra para donde no hay asfalto. Motor de 500W, hasta 90 km de autonomía y envío gratis a todo el país."</p>
+      </div>
+    </div>
+
+    <span class="ubi">Orden del FAQ</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <ul>
+          <li>1. ¿Necesito registro o licencia?</li>
+          <li>2. ¿Cuál es la autonomía real?</li>
+          <li>3. ¿Puedo usarla si llueve?</li>
+          <li>4. ¿Cómo es el envío?</li>
+        </ul>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <ul>
+          <li>1. ¿Cuánta autonomía tiene de verdad?</li>
+          <li>2. ¿Cuánto cuesta cargarla?</li>
+          <li>3. ¿Sube bien? ¿Y con lluvia?</li>
+          <li>4. ¿Necesito patente, seguro o licencia?</li>
+          <li>5. ¿Cómo llega y cuánto tarda?</li>
+        </ul>
+        <div class="why">Sumo "¿cuánto cuesta cargarla?", que hoy no está y es una duda concreta con una respuesta demoledora a tu favor. La legalidad sigue presente y encontrable, cuarta.</div>
+      </div>
+    </div>
+
+    <span class="ubi">SEO — se mantiene la legalidad</span>
+    <div class="ab">
+      <div class="antes"><span class="lbl a">Antes</span>
+        <p><code>Roy Riff LOLA: E-Bike Urbana Cruiser 500W | Frenos Hidráulicos y Puerto USB</code></p>
+      </div>
+      <div><span class="lbl d">Después</span>
+        <p><code>LOLA — Bicicleta eléctrica urbana 500W · 65 km de autonomía | Roy Riff</code></p>
+        <p style="font-size:.9rem;color:var(--muted)">Meta description: <em>"…Sin patente ni licencia. Hasta 6 cuotas sin interés y envío gratis a todo el país."</em></p>
+        <div class="why">El título prioriza el atributo que la gente busca (autonomía). La legalidad se conserva en la descripción, donde captura la búsqueda "bicicleta eléctrica sin licencia" sin ocupar espacio visible.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Ejecución</p>
+    <h2>Qué se toca si aprobás</h2>
+    <table>
+      <thead><tr><th>Superficie</th><th>Dónde vive</th></tr></thead>
+      <tbody>
+        <tr><td>Hero, statement, beneficios</td><td><code>templates/index.json</code></td></tr>
+        <tr><td>Overline del PDP</td><td><code>templates/product.json</code></td></tr>
+        <tr><td>Hooks, highlights, descripciones, SEO</td><td>Metafields y productos, vía <code>seed_data.json</code></td></tr>
+        <tr><td>Badge EPAC (baja de posición)</td><td><code>sections/rr-product-hero.liquid</code> → <code>rr-specs.liquid</code></td></tr>
+        <tr><td>FAQ reordenado + pregunta nueva</td><td>Metaobjects <code>rr_faq_item</code></td></tr>
+        <tr><td>Descripción de la colección</td><td>Admin de Shopify</td></tr>
+      </tbody>
+    </table>
+    <div class="warn">
+      <strong>No toca:</strong> legales, tutoriales, envíos, garantía ni las páginas de contacto.
+      Y la ficha técnica conserva "25 km/h (corte electrónico · Legal EPAC)" tal cual: ahí el
+      dato es información técnica legítima, no argumento de venta.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Replanteo de contenido · Roy Riff</strong> · 29 de julio de 2026</p>
+    <p>Promesa central: independencia. Los atributos técnicos son la prueba, no el argumento.
+    La legalidad baja de titular a respaldo, y se conserva donde trabaja: SEO y FAQ.</p>
+  </div>
+</footer>
+
+</body>
+</html>

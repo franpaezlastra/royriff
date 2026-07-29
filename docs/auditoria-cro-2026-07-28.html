@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auditoría CRO — Roy Riff · 28/07/2026</title>
+<style>
+  :root{
+    --warm:#FCF8F5; --orange:#FF460D; --yellow:#FED900; --gray:#C7C9C4;
+    --black:#151515; --petrol:#344648; --gray-light:#E4E5E2; --gray-dark:#767873;
+    --crit:#C1121F; --alta:#FF460D; --media:#C99700; --baja:#767873;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--warm);color:var(--black);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  h1,h2,h3,h4{font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;
+    line-height:.95;letter-spacing:-.01em;margin:0}
+  header{background:var(--black);color:var(--warm);padding:56px 0 44px}
+  header h1{font-size:clamp(2.4rem,7vw,4.4rem)}
+  header .sub{color:var(--gray);margin-top:14px;font-size:1.05rem;max-width:62ch}
+  .kicker{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--orange);margin-bottom:12px}
+  section{padding:52px 0;border-bottom:1px solid var(--gray-light)}
+  section h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:8px}
+  .lead{color:#3a3a3a;max-width:74ch;margin-top:14px}
+  .grid{display:grid;gap:16px;margin-top:26px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .card{background:#fff;border:1.5px solid var(--gray-light);padding:20px}
+  .card h4{font-size:1.05rem;margin-bottom:8px}
+  .card p{margin:0;font-size:.9rem;color:#3a3a3a}
+  .metric{font-family:'Arial Narrow',Impact,sans-serif;font-size:2.5rem;line-height:1;color:var(--orange)}
+  .op1{background:var(--black);color:var(--warm);padding:34px;border-left:8px solid var(--orange);margin-top:26px}
+  .op1 h3{font-size:1.7rem;color:#fff;margin-bottom:14px}
+  .op1 p{color:#DEDEDE;max-width:78ch}
+  .op1 .quote{border-left:3px solid var(--orange);padding-left:16px;margin:18px 0;
+    color:var(--yellow);font-size:1.05rem}
+  .tablewrap{overflow-x:auto;margin-top:26px;border:1.5px solid var(--gray-light);background:#fff}
+  table{border-collapse:collapse;width:100%;min-width:1080px;font-size:.83rem}
+  th{background:var(--black);color:var(--warm);text-align:left;padding:12px 14px;
+    font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;
+    font-size:.82rem;position:sticky;top:0}
+  td{padding:12px 14px;border-bottom:1px solid var(--gray-light);vertical-align:top}
+  tr:nth-child(even) td{background:#FAFAF8}
+  .sev{display:inline-block;padding:3px 9px;font-size:.68rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.06em;color:#fff;white-space:nowrap}
+  .s-crit{background:var(--crit)} .s-alta{background:var(--alta)}
+  .s-media{background:var(--media)} .s-baja{background:var(--baja)}
+  .prin{font-size:.74rem;color:var(--petrol);font-weight:700;text-transform:uppercase;
+    letter-spacing:.05em;display:block;margin-top:4px}
+  .ice td:nth-child(n+3):nth-child(-n+5){text-align:center;font-weight:700}
+  .ice .score{background:var(--yellow);text-align:center;font-weight:700;font-size:1rem}
+  .qw{border:2.5px solid var(--black);background:#fff;padding:26px;box-shadow:6px 6px 0 var(--black)}
+  .qw .num{font-family:'Arial Narrow',Impact,sans-serif;font-size:3rem;line-height:1;color:var(--orange)}
+  .qw h4{font-size:1.2rem;margin:10px 0}
+  .qw ul{margin:12px 0 0;padding-left:18px;font-size:.88rem}
+  .tag{display:inline-block;background:var(--gray-light);padding:3px 10px;border-radius:999px;
+    font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
+  .warn{background:#FFF4E5;border-left:5px solid var(--media);padding:16px 20px;margin-top:22px;font-size:.9rem}
+  footer{background:var(--black);color:var(--gray);padding:36px 0;font-size:.82rem}
+  code{background:var(--gray-light);padding:1px 6px;font-size:.86em}
+  @media(max-width:640px){ .op1{padding:22px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Auditoría CRO · 28 julio 2026</p>
+    <h1>Roy Riff<br>e-commerce</h1>
+    <p class="sub">Revisión del embudo home → producto → carrito → checkout, priorizando mobile (80% del tráfico).
+    Marcos frameworks: <strong>LIFT</strong> · <strong>MECLABS</strong> (C=4m+3v+2(i−f)−2a) · <strong>Fogg</strong> (B=MAP) · <strong>Cialdini</strong>.
+    Objetivo declarado: convertir el sitio en un embudo de venta <strong>nacional</strong>, no sólo Tucumán.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">1 · Resumen ejecutivo</p>
+    <h2>El sitio está bien construido para vender en Tucumán. El objetivo es vender en todo el país.</h2>
+    <p class="lead">
+      La base es sólida: identidad de marca coherente, ficha de producto completa, cuotas calculadas en vivo y
+      legalidad EPAC comunicada donde corresponde. Los problemas no son estéticos: son de <strong>relevancia</strong>
+      (a quién le habla el sitio), <strong>ansiedad</strong> (dos defectos que rompen la confianza justo donde se cobra)
+      y <strong>ausencia de prueba social</strong> en un producto de $2,4M–$3,2M.
+    </p>
+
+    <div class="grid g4">
+      <div class="card"><div class="metric">0</div><p>Reseñas o testimonios en todo el embudo. Cialdini: sin prueba social en ticket alto.</p></div>
+      <div class="card"><div class="metric">3</div><p>CTAs de peso visual casi idéntico en la ficha de producto. Hick: cada opción extra baja la tasa de acción.</p></div>
+      <div class="card"><div class="metric">EN</div><p>Idioma primario de la tienda. Carrito y checkout salen en inglés.</p></div>
+      <div class="card"><div class="metric">2/3</div><p>De los mensajes principales del hero anclan a Tucumán, para un funnel nacional.</p></div>
+    </div>
+
+    <div class="op1">
+      <p class="kicker" style="color:var(--yellow)">Oportunidad #1</p>
+      <h3>Reanclar el sitio: de "somos de Tucumán" a "llegamos a todo el país"</h3>
+      <p>
+        En mobile, lo primero que ve un visitante es la barra naranja rotando <em>"TEST RIDE GRATIS EN YERBA BUENA, TUCUMÁN"</em>
+        y, debajo, el overline <em>"E-BIKES · TUCUMÁN"</em>. En la ficha de producto, el tercer CTA es
+        <em>"Probala gratis — Test ride"</em>, que también es Tucumán. Para alguien en Córdoba, Rosario o Neuquén
+        —el ~90% del mercado que querés atacar— el sitio comunica <strong>"esto no es para vos"</strong> antes de
+        mostrar un solo beneficio.
+      </p>
+      <p class="quote">LIFT · Relevancia: la propuesta de valor debe coincidir con la situación del visitante.
+      Un mensaje geográficamente excluyente en el primer scroll es una fuga estructural, no un detalle de copy.</p>
+      <p>
+        El activo nacional ya existe y está desaprovechado: <strong>envío gratis a todo el país</strong>. Hoy compite
+        con el test ride en una barra rotativa, o sea que la mitad de las visitas nunca lo ven. La corrección no es
+        esconder Tucumán —el local físico es prueba de existencia real y baja ansiedad— sino <strong>invertir la
+        jerarquía</strong>: nacional primero, Tucumán como prueba de que hay gente y taller detrás.
+      </p>
+      <p>
+        Ganancia esperada: sobre el tráfico no-tucumano, que es el que la pauta va a traer. Si hoy ese segmento
+        rebota en el hero, ninguna optimización posterior del checkout tiene efecto.
+      </p>
+    </div>
+
+    <div class="warn">
+      <strong>Dos defectos que no requieren test, requieren arreglo:</strong> el carrito y el checkout están
+      <strong>en inglés</strong> (el idioma primario de la tienda es <code>en</code>), y la sección
+      "Tu camino, tus reglas" de la ficha de producto muestra una <strong>imagen placeholder de Shopify</strong>.
+      Ambos son bloqueantes de lanzamiento: destruyen credibilidad en una compra de $2,4M.
+    </div>
+  </div>
+</section>
+
+<section style="background:#F2F7F3">
+  <div class="wrap">
+    <p class="kicker">Estado · aplicado el 28/07/2026</p>
+    <h2>Ya implementado</h2>
+    <p class="lead">Los tres quick wins y varios hallazgos adicionales ya están en el theme
+    <code>RR Dev</code> y verificados en mobile. Lo que queda pendiente está marcado abajo.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h4>✓ Relevancia nacional</h4>
+        <p>Overline de home y PDP reanclado a "envío gratis a todo el país". Barra de anuncios
+        fija con el mensaje nacional (antes rotaba y la mitad de las visitas no lo veía).
+        Tucumán pasó de gancho a prueba de confianza. Ancla de precio "Desde $402.000 × 6 cuotas"
+        above the fold, calculada del producto de entrada.</p>
+      </div>
+      <div class="card">
+        <h4>✓ Fricción</h4>
+        <p>PDP: de 3 CTAs full-width idénticos a 1 dominante + 2 enlaces secundarios.
+        Barra sticky de compra en mobile con precio y cuota. Nota del carrito colapsada.
+        Precios sin centavos. Padding vertical reducido en mobile.</p>
+      </div>
+      <div class="card">
+        <h4>✓ Ansiedad</h4>
+        <p>Carrito en español con cuotas, precio por transferencia, "Envío: GRATIS" explícito,
+        garantía, 10 días de arrepentimiento, service y medios de pago. "Total estimado" → "Total".
+        Gradiente de protección de texto en el hero. Placeholder de Shopify reemplazado por foto real.
+        LOLA antes que XXXX.</p>
+      </div>
+    </div>
+    <div class="warn" style="background:#FFF4E5">
+      <strong>Pendiente y necesita tu mano:</strong>
+      <ul style="margin:8px 0 0;padding-left:18px">
+        <li><strong>Formato de moneda de la tienda</strong> — el endpoint es de solo lectura vía API.
+        Admin → Configuración → Tienda → formato de moneda: quitar decimales. Afecta el checkout,
+        que no puedo tocar desde el theme.</li>
+        <li><strong>Imágenes por variante</strong> — las variantes de color no tienen foto asignada,
+        así que elegir "Champagne Metallic" no cambia la imagen ni se ve en el carrito.
+        Necesito que me digas qué foto corresponde a cada color, o asignarlas vos en el admin.</li>
+        <li><strong>Prueba social</strong> — hay 6 clientes reales documentados con nombre y ciudad
+        en la galería vieja. Decime si los podemos usar y los llevo a home y PDP.</li>
+        <li><strong>Instrumentación</strong> — pixel, CAPI y GA4 (ver nota final).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">2 · Hallazgos</p>
+    <h2>Problemas, principio y acción</h2>
+    <p class="lead">Ordenados por severidad. Cada hallazgo se apoya en un principio, no en preferencia estética.</p>
+
+    <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Problema</th><th>Ubicación</th><th>Principio</th><th>Sev.</th>
+          <th>Recomendación</th><th>Hipótesis de test</th><th>Métrica a mover</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Carrito y checkout en inglés</strong> ("Your cart", "Estimated total", "Continue shopping")</td>
+          <td>Carrito · Checkout</td>
+          <td>MECLABS <span class="prin">ansiedad (a) ↑↑</span></td>
+          <td><span class="sev s-crit">Crítica</span></td>
+          <td>Cambiar el idioma primario de la tienda a español (AR). Afecta también los mails transaccionales.</td>
+          <td>No es test, es defecto. Medir antes/después como validación.</td>
+          <td>Checkout completion rate</td>
+        </tr>
+        <tr>
+          <td><strong>Imagen placeholder de Shopify</strong> en la sección de storytelling del producto</td>
+          <td>PDP · "Tu camino, tus reglas"</td>
+          <td>Cialdini <span class="prin">autoridad ✕</span></td>
+          <td><span class="sev s-crit">Crítica</span></td>
+          <td>Cargar foto real (hay 140 en el archivo de marca) o eliminar la sección hasta tenerla.</td>
+          <td>No es test, es defecto.</td>
+          <td>Tiempo en PDP · scroll depth</td>
+        </tr>
+        <tr>
+          <td><strong>Anclaje geográfico en el hero</strong>: barra "test ride en Yerba Buena" + overline "E-BIKES · TUCUMÁN"</td>
+          <td>Home · above the fold (mobile)</td>
+          <td>LIFT <span class="prin">relevancia ✕</span></td>
+          <td><span class="sev s-crit">Crítica</span></td>
+          <td>Overline → "E-BIKES LEGALES · ENVÍO A TODO EL PAÍS". Barra fija (sin rotar) con envío gratis + cuotas.</td>
+          <td>Si el mensaje above-the-fold pasa de local a nacional, baja el bounce del tráfico fuera de Tucumán.</td>
+          <td>Bounce rate por provincia · CTR a colección</td>
+        </tr>
+        <tr>
+          <td><strong>Cero prueba social</strong> en todo el embudo: sin reseñas, testimonios, cantidad de clientes ni fotos de usuarios</td>
+          <td>Home · PDP · Carrito</td>
+          <td>Cialdini <span class="prin">prueba social ✕</span></td>
+          <td><span class="sev s-alta">Alta</span></td>
+          <td>Ya existen 6 clientes documentados con nombre y ciudad en la galería vieja. Llevarlos a home y PDP con foto + modelo + ciudad. Sumar app de reseñas.</td>
+          <td>Agregar 3-6 testimonios reales con ciudad sube la conversión del tráfico frío, que no conoce la marca.</td>
+          <td>CVR · add-to-cart rate</td>
+        </tr>
+        <tr>
+          <td><strong>Tres CTAs de peso visual casi idéntico</strong>: Comprar / WhatsApp / Test ride, los tres full-width apilados</td>
+          <td>PDP · bloque de compra (mobile)</td>
+          <td>Hick · MECLABS <span class="prin">fricción (f) ↑</span></td>
+          <td><span class="sev s-alta">Alta</span></td>
+          <td>Jerarquía: comprar (naranja, sólido) → WhatsApp (texto/ghost, menor) → test ride sólo si el visitante es de Tucumán.</td>
+          <td>Reducir a 1 CTA dominante + 1 secundario de menor peso aumenta los add-to-cart sin bajar las consultas.</td>
+          <td>Add-to-cart rate · clics WhatsApp</td>
+        </tr>
+        <tr>
+          <td><strong>El CTA de test ride es un callejón sin salida</strong> para el 90% del país</td>
+          <td>PDP · Home · Barra superior</td>
+          <td>LIFT <span class="prin">relevancia ✕</span></td>
+          <td><span class="sev s-alta">Alta</span></td>
+          <td>Geo-condicionar: en Tucumán "Probala gratis"; fuera, "Hablá con un asesor" o "Mirá el video de 45s".</td>
+          <td>Reemplazar el CTA muerto por uno accionable a distancia recupera intención que hoy se pierde.</td>
+          <td>Leads calificados fuera de Tucumán</td>
+        </tr>
+        <tr>
+          <td><strong>Sin sticky add-to-cart en mobile.</strong> La PDP mide ~5.700px; precio y botón desaparecen tras el primer scroll</td>
+          <td>PDP mobile</td>
+          <td>Fogg <span class="prin">prompt ausente</span></td>
+          <td><span class="sev s-alta">Alta</span></td>
+          <td>Barra sticky inferior con precio + cuota + "Comprar", que aparece al pasar el bloque de compra.</td>
+          <td>Un prompt persistente en una página larga aumenta add-to-cart: la motivación llega al final (specs/FAQ) pero el botón quedó arriba.</td>
+          <td>Add-to-cart rate mobile</td>
+        </tr>
+        <tr>
+          <td><strong>Las cuotas desaparecen en el carrito.</strong> Se ve $2.412.000 pelado, justo en el pico de sticker shock</td>
+          <td>Carrito</td>
+          <td>Fogg <span class="prin">motivación ↓</span></td>
+          <td><span class="sev s-alta">Alta</span></td>
+          <td>Repetir "6 cuotas sin interés de $402.000" y el precio por transferencia bajo el total.</td>
+          <td>Mantener el desbloqueador financiero visible en el carrito reduce el abandono en ticket alto.</td>
+          <td>Cart abandonment rate</td>
+        </tr>
+        <tr>
+          <td><strong>Sin señales de confianza en el carrito</strong>: no dice envío gratis, ni garantía, ni devolución 10 días, ni medios de pago</td>
+          <td>Carrito</td>
+          <td>MECLABS <span class="prin">ansiedad (a) ↑</span></td>
+          <td><span class="sev s-alta">Alta</span></td>
+          <td>Franja bajo el total: envío gratis · 2 años de garantía · 10 días de arrepentimiento · logos de medios de pago.</td>
+          <td>Reducir la incertidumbre en el último paso antes del checkout baja el abandono.</td>
+          <td>Cart → checkout rate</td>
+        </tr>
+        <tr>
+          <td><strong>"Estimated total"</strong> sin aclarar que el envío es gratis: sugiere costos ocultos</td>
+          <td>Carrito</td>
+          <td>MECLABS <span class="prin">ansiedad (a) ↑</span></td>
+          <td><span class="sev s-alta">Alta</span></td>
+          <td>"Total" a secas + línea "Envío: GRATIS" explícita.</td>
+          <td>Explicitar costo cero de envío antes del checkout reduce el abandono por sorpresa de precio.</td>
+          <td>Cart abandonment rate</td>
+        </tr>
+        <tr>
+          <td><strong>Sin precio ni cuota above the fold</strong> en la home</td>
+          <td>Home · hero (mobile)</td>
+          <td>Fogg <span class="prin">motivación</span></td>
+          <td><span class="sev s-media">Media</span></td>
+          <td>Bajo los CTAs: "Desde $402.000 × 6 cuotas sin interés · Envío gratis".</td>
+          <td>Mostrar el punto de entrada financiero en el hero aumenta el CTR a producto: el precio de lista solo asusta.</td>
+          <td>CTR home → PDP</td>
+        </tr>
+        <tr>
+          <td><strong>Orden del catálogo:</strong> la XXXX ($3.217.000) aparece antes que la LOLA ($2.412.000)</td>
+          <td>Home · colección</td>
+          <td>Anclaje de precio</td>
+          <td><span class="sev s-media">Media</span></td>
+          <td>LOLA primero: es el modelo de volumen y el precio de entrada.</td>
+          <td>Mostrar primero el modelo más accesible aumenta el CTR agregado a producto en tráfico frío.</td>
+          <td>CTR a PDP · CVR</td>
+        </tr>
+        <tr>
+          <td><strong>Sin imagen del producto en el carrito</strong> (la celda está vacía)</td>
+          <td>Carrito</td>
+          <td>LIFT <span class="prin">claridad ↓</span></td>
+          <td><span class="sev s-media">Media</span></td>
+          <td>Mostrar miniatura de la variante elegida: confirma color y modelo antes de pagar.</td>
+          <td>La confirmación visual de la variante reduce abandono por duda y devoluciones por color equivocado.</td>
+          <td>Cart → checkout · tasa de devolución</td>
+        </tr>
+        <tr>
+          <td><strong>Scrim insuficiente</strong>: la bajada del hero queda sobre roca clara y pierde legibilidad en mobile</td>
+          <td>Home · hero (mobile)</td>
+          <td>MECLABS <span class="prin">claridad del valor (v) ↓</span></td>
+          <td><span class="sev s-media">Media</span></td>
+          <td>Subir el scrim a 70% en mobile, o mover el texto a una banda sólida inferior.</td>
+          <td>Si la propuesta de valor se lee de un vistazo, sube el scroll depth y el CTR a producto.</td>
+          <td>Scroll depth · CTR a PDP</td>
+        </tr>
+        <tr>
+          <td><strong>Bandas de statement ocupan una pantalla completa</strong> en mobile con una sola línea de texto</td>
+          <td>Home · PDP</td>
+          <td>MECLABS <span class="prin">fricción (f): costo de scroll</span></td>
+          <td><span class="sev s-media">Media</span></td>
+          <td>Reducir el padding vertical a ~40% en breakpoint mobile.</td>
+          <td>Acortar el recorrido a la información de decisión aumenta el % que llega al bloque de specs y FAQ.</td>
+          <td>Scroll depth · add-to-cart rate</td>
+        </tr>
+        <tr>
+          <td><strong>Formato de precio con centavos</strong>: "$2.412.000,00" y "6 cuotas de $536.166,66"</td>
+          <td>Home · PDP · Carrito</td>
+          <td>MECLABS <span class="prin">carga cognitiva</span></td>
+          <td><span class="sev s-baja">Baja</span></td>
+          <td>Formato sin decimales y cuota redondeada hacia arriba.</td>
+          <td>Precios limpios se procesan más rápido y se perciben más confiables.</td>
+          <td>Micro: tiempo hasta add-to-cart</td>
+        </tr>
+        <tr>
+          <td><strong>"Order special instructions"</strong> ocupa lugar prominente en el carrito</td>
+          <td>Carrito</td>
+          <td>MECLABS <span class="prin">fricción (f) ↑</span></td>
+          <td><span class="sev s-baja">Baja</span></td>
+          <td>Colapsar en un enlace "¿Alguna aclaración para el envío?".</td>
+          <td>Quitar campos opcionales del camino principal acelera el paso a checkout.</td>
+          <td>Cart → checkout rate</td>
+        </tr>
+        <tr>
+          <td><strong>Sin captura de leads para quien no compra hoy.</strong> El único mecanismo es el test ride (Tucumán)</td>
+          <td>Transversal</td>
+          <td>Fogg <span class="prin">habilidad: el paso pedido es muy grande</span></td>
+          <td><span class="sev s-alta">Alta</span></td>
+          <td>Oferta de bajo compromiso nacional: comparador por email, guía "¿LOLA o XXXX?", o aviso de stock.</td>
+          <td>Un paso intermedio de bajo costo captura la demanda que no está lista para un desembolso de $2,4M.</td>
+          <td>Leads / sesión · CVR asistida por email</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="warn">
+      <strong>Velocidad — pendiente de medición limpia.</strong> Las mediciones se tomaron en modo preview, que agrega
+      latencia propia de Shopify y no representa la experiencia real. Datos crudos: TTFB ~1.065&nbsp;ms, 22 imágenes
+      (~418&nbsp;KB) y ~836 nodos DOM en la ficha de producto. <strong>Rehacer la medición sobre el dominio definitivo</strong>
+      con PageSpeed antes de sacar conclusiones y de fijar el objetivo de LCP &lt; 2,5&nbsp;s.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">3 · Priorización</p>
+    <h2>ICE</h2>
+    <p class="lead">Impacto × Confianza × Facilidad, cada uno sobre 10. Score = promedio. Ejecutar de arriba hacia abajo.</p>
+    <div class="tablewrap">
+    <table class="ice">
+      <thead><tr><th>#</th><th>Acción</th><th>I</th><th>C</th><th>E</th><th>Score</th><th>Cuándo</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Pasar el idioma de la tienda a español (carrito, checkout, mails)</td><td>9</td><td>10</td><td>10</td><td class="score">9,7</td><td>Antes de lanzar</td></tr>
+        <tr><td>2</td><td>Reemplazar la imagen placeholder del PDP por foto real</td><td>7</td><td>10</td><td>10</td><td class="score">9,0</td><td>Antes de lanzar</td></tr>
+        <tr><td>3</td><td>Reanclar el hero a nacional (overline + barra fija con envío gratis y cuotas)</td><td>9</td><td>8</td><td>9</td><td class="score">8,7</td><td>Antes de lanzar</td></tr>
+        <tr><td>4</td><td>Señales de confianza + cuotas en el carrito</td><td>8</td><td>8</td><td>9</td><td class="score">8,3</td><td>Semana 1</td></tr>
+        <tr><td>5</td><td>Jerarquizar los 3 CTAs del PDP</td><td>8</td><td>8</td><td>8</td><td class="score">8,0</td><td>Semana 1</td></tr>
+        <tr><td>6</td><td>Precio y cuota above the fold en home</td><td>7</td><td>8</td><td>9</td><td class="score">8,0</td><td>Semana 1</td></tr>
+        <tr><td>7</td><td>LOLA antes que XXXX en el catálogo</td><td>6</td><td>7</td><td>10</td><td class="score">7,7</td><td>Semana 1</td></tr>
+        <tr><td>8</td><td>Sticky add-to-cart en mobile</td><td>8</td><td>8</td><td>7</td><td class="score">7,7</td><td>Semana 2</td></tr>
+        <tr><td>9</td><td>Formato de precios sin centavos</td><td>5</td><td>8</td><td>10</td><td class="score">7,7</td><td>Semana 1</td></tr>
+        <tr><td>10</td><td>Prueba social: 6 clientes reales con ciudad en home y PDP</td><td>9</td><td>8</td><td>6</td><td class="score">7,7</td><td>Semana 2</td></tr>
+        <tr><td>11</td><td>Imagen de variante en el carrito</td><td>6</td><td>7</td><td>8</td><td class="score">7,0</td><td>Semana 2</td></tr>
+        <tr><td>12</td><td>Compactar bandas de statement en mobile</td><td>5</td><td>7</td><td>9</td><td class="score">7,0</td><td>Semana 2</td></tr>
+        <tr><td>13</td><td>CTA geo-condicionado (test ride vs. asesor)</td><td>8</td><td>7</td><td>5</td><td class="score">6,7</td><td>Semana 3</td></tr>
+        <tr><td>14</td><td>Captura de leads nacional (comparador / guía por email)</td><td>8</td><td>6</td><td>5</td><td class="score">6,3</td><td>Mes 1</td></tr>
+        <tr><td>15</td><td>App de reseñas con solicitud post-compra</td><td>8</td><td>7</td><td>4</td><td class="score">6,3</td><td>Mes 1</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">4 · Ejecutar primero</p>
+    <h2>Los 3 quick wins</h2>
+    <p class="lead">Alto impacto, baja resistencia técnica. Los tres se implementan sin tocar la arquitectura del theme.</p>
+
+    <div class="grid g3">
+      <div class="qw">
+        <div class="num">01</div>
+        <h4>Tienda en español</h4>
+        <p><span class="tag">Defecto</span><span class="tag">ICE 9,7</span></p>
+        <ul>
+          <li>Configuración → Idiomas → agregar español y marcarlo como principal.</li>
+          <li>Arregla de una: carrito, checkout, mails transaccionales y botones nativos del theme.</li>
+          <li><strong>Bloqueante:</strong> ningún argentino completa una compra de $2,4M en un checkout en inglés.</li>
+        </ul>
+      </div>
+
+      <div class="qw">
+        <div class="num">02</div>
+        <h4>Hero nacional</h4>
+        <p><span class="tag">Relevancia</span><span class="tag">ICE 8,7</span></p>
+        <ul>
+          <li>Overline: "E-BIKES · TUCUMÁN" → <strong>"E-BIKES LEGALES · ENVÍO GRATIS A TODO EL PAÍS"</strong>.</li>
+          <li>Barra superior fija (sin rotación) con envío gratis + 6 cuotas sin interés.</li>
+          <li>Bajo los CTAs: "Desde $402.000 × 6 cuotas sin interés".</li>
+          <li>Tucumán pasa a la prueba de confianza ("local propio y taller"), no al gancho.</li>
+        </ul>
+      </div>
+
+      <div class="qw">
+        <div class="num">03</div>
+        <h4>Carrito que sostiene la venta</h4>
+        <p><span class="tag">Ansiedad</span><span class="tag">ICE 8,3</span></p>
+        <ul>
+          <li>Repetir cuotas y precio por transferencia bajo el total.</li>
+          <li>Línea explícita "Envío: GRATIS" y sacar la palabra "estimado".</li>
+          <li>Franja de confianza: 2 años de garantía · 10 días de arrepentimiento · medios de pago.</li>
+          <li>Miniatura de la variante elegida.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warn" style="margin-top:32px">
+      <strong>Sin instrumentación, nada de esto se puede validar.</strong> Hoy no hay pixel de Meta, CAPI ni GA4
+      configurados. Antes de tocar cualquier otra cosa hay que dejar midiendo <code>view_item</code>,
+      <code>add_to_cart</code>, <code>begin_checkout</code>, <code>purchase</code> y clic en WhatsApp;
+      de lo contrario las hipótesis de la tabla no son testeables y las decisiones vuelven a ser de gusto.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Auditoría CRO — Roy Riff</strong> · 28 de julio de 2026 · theme "RR Dev" (#146718130294)</p>
+    <p>Revisión sobre mobile 375×812 y desktop. Frameworks: LIFT · MECLABS · Fogg · Cialdini.
+    Métricas de velocidad tomadas en modo preview: rehacer sobre el dominio definitivo.</p>
+  </div>
+</footer>
+
+</body>
+</html>

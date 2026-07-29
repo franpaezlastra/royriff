@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klaviyo — guía de setup · Roy Riff</title>
+<style>
+  :root{
+    --warm:#FCF8F5; --orange:#FF460D; --yellow:#FED900; --gray:#C7C9C4;
+    --black:#151515; --petrol:#344648; --line:#E4E5E2; --muted:#767873;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--warm);color:var(--black);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  h1,h2,h3,h4{font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;
+    line-height:.95;letter-spacing:-.01em;margin:0}
+  header{background:var(--black);color:var(--warm);padding:56px 0 44px}
+  header h1{font-size:clamp(2.4rem,7vw,4.2rem)}
+  header .sub{color:var(--gray);margin-top:14px;font-size:1.05rem;max-width:64ch}
+  .kicker{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--orange);margin-bottom:12px}
+  section{padding:48px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:10px}
+  .lead{color:#3a3a3a;max-width:74ch;margin-top:12px}
+  .warn{background:#FFF4E5;border-left:5px solid #C99700;padding:16px 20px;margin:22px 0;font-size:.92rem}
+  .stop{background:#FDECEC;border-left:5px solid #C1121F;padding:16px 20px;margin:22px 0;font-size:.92rem}
+  .ok{background:#F2F7F3;border-left:5px solid var(--petrol);padding:16px 20px;margin:22px 0;font-size:.92rem}
+  .flow{border:1.5px solid var(--line);background:#fff;margin:22px 0}
+  .flow__head{background:var(--black);color:var(--warm);padding:16px 22px;display:flex;
+    align-items:baseline;gap:14px;flex-wrap:wrap}
+  .flow__n{font-family:'Arial Narrow',Impact,sans-serif;font-size:1.8rem;color:var(--orange);line-height:1}
+  .flow__head h3{font-size:1.35rem;color:#fff}
+  .flow__tag{margin-left:auto;font-size:.68rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;background:var(--orange);color:#fff;padding:4px 10px}
+  .flow__tag.opt{background:var(--muted)}
+  .flow__body{padding:22px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+  .meta div{background:var(--warm);padding:12px 14px}
+  .meta dt{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .meta dd{margin:0;font-size:.92rem;font-weight:600}
+  table{border-collapse:collapse;width:100%;font-size:.88rem;margin:14px 0}
+  th{background:var(--warm);text-align:left;padding:10px 12px;font-family:'Arial Narrow',Impact,sans-serif;
+    text-transform:uppercase;font-size:.82rem;letter-spacing:.04em;border-bottom:2px solid var(--black)}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  code{background:var(--line);padding:1px 6px;font-size:.86em}
+  .step{counter-reset:none;margin:0;padding-left:20px}
+  .step li{margin-bottom:10px}
+  footer{background:var(--black);color:var(--gray);padding:34px 0;font-size:.82rem}
+  .tag{display:inline-block;background:var(--line);padding:3px 10px;border-radius:999px;
+    font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Guía de setup · 29 julio 2026</p>
+    <h1>Klaviyo<br>Roy Riff</h1>
+    <p class="sub">Los flows que hay que dejar andando, en qué orden, y las decisiones que
+    hay que tomar antes de tocar nada. Pensado para un ticket de $2,4M–$3,2M con ciclo de
+    decisión largo y cierre por WhatsApp.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Antes de tocar un solo flow</p>
+    <h2>Tres decisiones que definen todo</h2>
+
+    <div class="stop">
+      <strong>1. ¿Quién manda el carrito abandonado: Klaviyo o Shopify?</strong><br>
+      Los dos lo mandan por defecto. Si dejás ambos, el cliente recibe <strong>dos emails
+      distintos por el mismo carrito</strong> — se ve amateur y quema la lista.
+      <br><br>
+      <strong>Decisión: Klaviyo, y apagar el de Shopify.</strong> Klaviyo permite secuencia de
+      varios emails, segmentar por monto y medir. Shopify manda uno solo y ciego.<br>
+      Apagarlo en: Shopify → Configuración → Notificaciones → <em>Pago abandonado</em> → desactivar.
+      <br><br>
+      <em>Consecuencia:</em> la plantilla <code>05-carrito-abandonado.liquid</code> que generé
+      queda de respaldo, sin usar. No la instales si vas por Klaviyo.
+    </div>
+
+    <div class="warn">
+      <strong>2. Dominio de envío.</strong> Si Klaviyo manda desde su dominio compartido, los
+      mails caen en promociones o spam. Hay que autenticar <code>royriff.com.ar</code> en
+      Klaviyo (registros CNAME de DKIM).
+      <br><br>
+      <strong>Esto se hace DESPUÉS del corte de dominio</strong>, cuando el DNS ya esté en
+      Cloudflare. Si lo configurás antes, hay que rehacerlo. Los flows se pueden armar mientras
+      tanto, pero <strong>no los actives hasta tener el dominio autenticado</strong>.
+    </div>
+
+    <div class="warn">
+      <strong>3. Consentimiento.</strong> Sólo se le manda marketing a quien lo aceptó
+      (Ley 25.326, y es lo que dice tu propia política de privacidad). El pop-up del sitio
+      ya marca <code>accepts_marketing</code>; los compradores que no lo aceptaron entran
+      sólo a flows transaccionales y post-compra, no a promocionales.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Paso 0</p>
+    <h2>Conexión y datos</h2>
+    <ol class="step">
+      <li><strong>Integración de Shopify</strong> → Klaviyo → Integrations → Shopify. Activar
+      sincronización de perfiles, pedidos y <em>onsite tracking</em> (el script que permite
+      "vio el producto" y "agregó al carrito").</li>
+      <li><strong>Judge.me</strong> → ya está instalada; conectarla a Klaviyo para poder disparar
+      el pedido de reseña desde acá y no desde Judge.me (un solo remitente, una sola voz).</li>
+      <li><strong>Listas:</strong> una sola lista maestra <code>Roy Riff — Suscriptores</code>.
+      No crear una lista por campaña: se segmenta, no se fragmenta.</li>
+      <li><strong>Segmentos</strong> que vas a necesitar:
+        <ul>
+          <li><code>Compradores</code> — hizo ≥1 pedido</li>
+          <li><code>Interesados sin comprar</code> — está en la lista, 0 pedidos</li>
+          <li><code>Tucumán</code> — por región (para ofrecer test ride)</li>
+          <li><code>Fuera de Tucumán</code> — el resto del país (sin test ride)</li>
+          <li><code>Comprometidos 90d</code> — abrió o clickeó en los últimos 90 días</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="ok">
+      <strong>Por qué el segmento geográfico es clave:</strong> el test ride sólo existe en
+      Tucumán. Ofrecérselo a alguien de Neuquén es un callejón sin salida — el mismo problema
+      que corregimos en la web. En Klaviyo esto se resuelve con un <em>conditional split</em>
+      dentro de cada flow, no con flows separados.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Los flows</p>
+    <h2>En orden de retorno</h2>
+    <p class="lead">Armalos en este orden. Los primeros tres cubren el 80% del valor;
+    los últimos son mejora marginal hasta que haya volumen.</p>
+
+    <!-- 1 -->
+    <div class="flow">
+      <div class="flow__head"><span class="flow__n">01</span><h3>Bienvenida / guía de decisión</h3><span class="flow__tag">Prioridad 1</span></div>
+      <div class="flow__body">
+        <div class="meta">
+          <div><dt>Disparador</dt><dd>Se suma a la lista (pop-up del sitio)</dd></div>
+          <div><dt>Emails</dt><dd>4</dd></div>
+          <div><dt>Duración</dt><dd>12 días</dd></div>
+          <div><dt>Mueve</dt><dd>Conversión asistida por email</dd></div>
+        </div>
+        <p>Es <strong>el flow más importante</strong> y el que hoy no existe. Para un producto de
+        $2,4M nadie compra el mismo día: el pop-up captura a alguien evaluando, y esta secuencia
+        es la que lo acompaña hasta la decisión. Sin esto, el pop-up junta emails que no sirven
+        para nada.</p>
+        <table>
+          <thead><tr><th>#</th><th>Cuándo</th><th>Qué dice</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Inmediato</td><td><strong>Entrega lo prometido:</strong> la guía "¿LOLA o XXXX?". Comparación honesta de las dos, en qué caso conviene cada una. Sin vender.</td></tr>
+            <tr><td>2</td><td>+2 días</td><td><strong>Autonomía real.</strong> La duda #1 de quien compra su primera eléctrica: cuántos km de verdad, qué la afecta, cuánto cuesta cargarla. Datos, no promesas.</td></tr>
+            <tr><td>3</td><td>+5 días</td><td><strong>Prueba social.</strong> Clientes reales con nombre y ciudad, y el respaldo: garantía, service propio, repuestos. Acá va Judge.me.</td></tr>
+            <tr><td>4</td><td>+12 días</td><td><strong>Cierre suave.</strong> Financiación clara (6 cuotas sin interés / descuento por transferencia) + CTA. <em>Split geográfico:</em> Tucumán → test ride; resto → asesoramiento por WhatsApp.</td></tr>
+          </tbody>
+        </table>
+        <div class="warn">No pongas descuento en este flow. Quien recién entra no necesita
+        un cupón, necesita información — y si le enseñás que esperando llega un descuento,
+        nunca compra a precio lista.</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="flow">
+      <div class="flow__head"><span class="flow__n">02</span><h3>Carrito abandonado</h3><span class="flow__tag">Prioridad 1</span></div>
+      <div class="flow__body">
+        <div class="meta">
+          <div><dt>Disparador</dt><dd>Checkout iniciado</dd></div>
+          <div><dt>Emails</dt><dd>3</dd></div>
+          <div><dt>Duración</dt><dd>3 días</dd></div>
+          <div><dt>Mueve</dt><dd>Recuperación de checkout</dd></div>
+        </div>
+        <p>Filtro de salida obligatorio: <em>"ha hecho un pedido desde que empezó el flow"</em>.
+        Sin eso le seguís escribiendo a alguien que ya compró.</p>
+        <table>
+          <thead><tr><th>#</th><th>Cuándo</th><th>Qué dice</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>+4 h</td><td>Recordatorio simple, con el producto y la foto. "Te quedó esto a mitad de camino."</td></tr>
+            <tr><td>2</td><td>+24 h</td><td><strong>Las tres objeciones</strong> (cuotas, entrega, garantía) + CTA de WhatsApp con la misma jerarquía que el de comprar. En este ticket la duda pesa más que el olvido.</td></tr>
+            <tr><td>3</td><td>+3 días</td><td>Último toque: prueba social + "¿charlamos?". Sin urgencia falsa ni countdown.</td></tr>
+          </tbody>
+        </table>
+        <div class="warn"><strong>No metas descuento acá tampoco.</strong> Con margen de este
+        tamaño y sin volumen, entrenar a la gente a abandonar el carrito para recibir un cupón
+        es la forma más rápida de destruir el precio de lista.</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="flow">
+      <div class="flow__head"><span class="flow__n">03</span><h3>Post-compra / primeros 30 días</h3><span class="flow__tag">Prioridad 1</span></div>
+      <div class="flow__body">
+        <div class="meta">
+          <div><dt>Disparador</dt><dd>Pedido completado</dd></div>
+          <div><dt>Emails</dt><dd>4</dd></div>
+          <div><dt>Duración</dt><dd>30 días</dd></div>
+          <div><dt>Mueve</dt><dd>Reseñas · recompra · soporte</dd></div>
+        </div>
+        <p>Cubre el hueco entre "compró" y "está andando feliz". Es lo que evita el reclamo por
+        algo que se resolvía leyendo, y lo que genera la reseña que hoy no tenés.</p>
+        <table>
+          <thead><tr><th>#</th><th>Cuándo</th><th>Qué dice</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>+1 día del envío</td><td>Armado y primer uso: link al tutorial, qué revisar antes de salir.</td></tr>
+            <tr><td>2</td><td>+7 días</td><td>Batería: cómo cargarla bien para que dure. Es el componente más caro y el que más se arruina por mal uso.</td></tr>
+            <tr><td>3</td><td>+21 días</td><td><strong>Pedido de reseña</strong> (Judge.me). A los 21 días ya la usó lo suficiente para opinar en serio.</td></tr>
+            <tr><td>4</td><td>+30 días</td><td>Seguridad antirrobo + accesorios. Acá van candado, casco y batería de repuesto: venta cruzada natural, no forzada.</td></tr>
+          </tbody>
+        </table>
+        <div class="ok">Este flow además <strong>alimenta el catálogo de Meta</strong>: los
+        accesorios que vendas acá son los productos que faltan para llegar a los 4 únicos que
+        exige Meta para anuncios de catálogo.</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="flow">
+      <div class="flow__head"><span class="flow__n">04</span><h3>Abandono de navegación</h3><span class="flow__tag opt">Prioridad 2</span></div>
+      <div class="flow__body">
+        <div class="meta">
+          <div><dt>Disparador</dt><dd>Vio un producto, no lo agregó</dd></div>
+          <div><dt>Emails</dt><dd>1–2</dd></div>
+          <div><dt>Duración</dt><dd>2 días</dd></div>
+          <div><dt>Mueve</dt><dd>Vuelta a la ficha</dd></div>
+        </div>
+        <p>Sólo para gente <strong>ya identificada</strong> (que está en la lista). Requiere el
+        onsite tracking activo. Filtro: que haya visto la ficha ≥2 veces o pasado ≥60 segundos —
+        si no, disparás sobre curiosos.</p>
+        <p>Un solo email a las 6 h: el modelo que miró, sus 3 atributos fuertes, y la cuota.
+        Si miró las dos bicis, mandale el comparador en vez del producto.</p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="flow">
+      <div class="flow__head"><span class="flow__n">05</span><h3>Reactivación</h3><span class="flow__tag opt">Prioridad 3</span></div>
+      <div class="flow__body">
+        <div class="meta">
+          <div><dt>Disparador</dt><dd>Sin abrir en 120 días</dd></div>
+          <div><dt>Emails</dt><dd>2</dd></div>
+          <div><dt>Duración</dt><dd>10 días</dd></div>
+          <div><dt>Mueve</dt><dd>Salud de la lista</dd></div>
+        </div>
+        <p>No es para vender: es para <strong>limpiar</strong>. Una lista llena de gente que no
+        abre baja la entregabilidad de todos los demás mails. Dos intentos y, si no responde,
+        se suprime del envío promocional.</p>
+      </div>
+    </div>
+
+    <div class="warn">
+      <strong>Lo que NO hay que armar todavía:</strong> "de vuelta en stock" (el inventario está
+      sin seguimiento, no hay señal de stock), y cualquier flow de recompra por reposición
+      — una bici no se recompra, se recompran accesorios, y eso ya está cubierto en el 03.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Qué mirar</p>
+    <h2>Métricas y umbrales</h2>
+    <table>
+      <thead><tr><th>Métrica</th><th>Dónde</th><th>Qué es señal de problema</th></tr></thead>
+      <tbody>
+        <tr><td>Tasa de entrega</td><td>Todos los flows</td><td>&lt; 98% → problema de autenticación del dominio</td></tr>
+        <tr><td>Tasa de rebote</td><td>Todos</td><td>&gt; 2% → lista sucia o importada mal</td></tr>
+        <tr><td>Spam / quejas</td><td>Todos</td><td>&gt; 0,1% → apagar y revisar consentimiento</td></tr>
+        <tr><td>Apertura</td><td>Bienvenida</td><td>&lt; 35% → el asunto o la promesa del pop-up no coinciden</td></tr>
+        <tr><td>Clic</td><td>Carrito abandonado</td><td>&lt; 5% → el email no está atacando la objeción real</td></tr>
+        <tr><td>Reseñas obtenidas</td><td>Post-compra</td><td>&lt; 15% de compradores → mover el pedido de reseña a +14 días</td></tr>
+      </tbody>
+    </table>
+    <div class="warn">Los umbrales de entregabilidad (rebote, quejas) no son cosméticos: si se
+    pasan, Klaviyo y los proveedores empiezan a mandar todo a spam, incluidos los mails
+    transaccionales de Shopify que salen del mismo dominio.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Orden de ejecución</p>
+    <h2>Qué hacer y cuándo</h2>
+    <table>
+      <thead><tr><th>#</th><th>Acción</th><th>Cuándo</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Conectar Shopify + Judge.me, crear lista y segmentos</td><td>Ya</td></tr>
+        <tr><td>2</td><td>Apagar el carrito abandonado de Shopify</td><td>Ya</td></tr>
+        <tr><td>3</td><td>Armar los flows 01, 02 y 03 <strong>en borrador</strong></td><td>Ya</td></tr>
+        <tr><td>4</td><td>Escribir la guía "¿LOLA o XXXX?" (el lead magnet del pop-up)</td><td>Antes de activar</td></tr>
+        <tr><td>5</td><td>Autenticar <code>royriff.com.ar</code> en Klaviyo</td><td><strong>Después del corte de dominio</strong></td></tr>
+        <tr><td>6</td><td>Activar los 3 flows + activar el pop-up del sitio</td><td>Post corte</td></tr>
+        <tr><td>7</td><td>Flows 04 y 05</td><td>Cuando haya ≥300 suscriptores</td></tr>
+      </tbody>
+    </table>
+    <div class="stop">
+      <strong>El paso 4 es el cuello de botella.</strong> El pop-up promete una guía de decisión
+      que todavía no existe. Si activás el pop-up sin tenerla, captás emails y entregás nada —
+      la peor primera impresión posible. Hay que escribirla antes.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Klaviyo — guía de setup · Roy Riff</strong> · 29 de julio de 2026</p>
+    <p>Los textos de cada email se escriben aparte, con la voz de marca. Esta guía define
+    la arquitectura: qué flow, qué disparador, qué timing y qué decisión resuelve cada uno.</p>
+  </div>
+</footer>
+
+</body>
+</html>
