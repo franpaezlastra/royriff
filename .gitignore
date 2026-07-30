@@ -2,3 +2,7 @@
 incoming/
 shopify-theme/.env
 shopify-theme/
+
+# Credenciales de API — en NINGÚN caso al repo
+**/.env
+*.env
