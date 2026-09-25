@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coherencia web Roy Riff</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap">
+<style>
+  :root{
+    --warm:#FCF8F5; --paper:#FFFFFF; --ink:#151515; --ink-2:#3A3A3A; --muted:#6F726D;
+    --orange:#FF460D; --yellow:#FED900; --petrol:#344648; --line:#E4E5E2; --row:#F7F3EF;
+    --crit:#B8121C; --inco:#D9570A; --cro:#2F6F8F; --ok:#2E7D4F; --pend:#8A6D00;
+    --shadow:#151515;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --warm:#141311; --paper:#1D1B18; --ink:#F4EFEA; --ink-2:#D6D0C9; --muted:#A39D95;
+      --line:#2E2B27; --row:#232019; --shadow:#000000; --yellow:#E8C600;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --warm:#141311; --paper:#1D1B18; --ink:#F4EFEA; --ink-2:#D6D0C9; --muted:#A39D95;
+    --line:#2E2B27; --row:#232019; --shadow:#000000; --yellow:#E8C600;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--warm);color:var(--ink);font:16px/1.55 'Barlow',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
+  .wrap{max-width:1140px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+  h1,h2,h3,h4{font-family:'Barlow Semi Condensed','Arial Narrow',Impact,sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;margin:0;text-wrap:balance}
+  header{background:var(--ink);color:#FCF8F5;padding-block:52px 40px}
+  header h1{font-size:clamp(2.3rem,6.5vw,4.2rem);color:#FCF8F5}
+  header .sub{color:#C7C9C4;margin-top:14px;max-width:66ch}
+  .kicker{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+  section{padding-block:44px;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:8px}
+  .lead{color:var(--ink-2);max-width:72ch;margin-top:12px}
+  .grid{display:grid;gap:14px;margin-top:22px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .card{background:var(--paper);border:1.5px solid var(--line);padding:18px}
+  .card h4{font-size:1rem;margin-bottom:6px}
+  .card p{margin:0;font-size:.9rem;color:var(--ink-2)}
+  .metric{font-family:'Barlow Semi Condensed',sans-serif;font-size:2.6rem;line-height:1;color:var(--orange);font-variant-numeric:tabular-nums}
+  .verdict{background:var(--ink);color:#FCF8F5;padding:28px;border-left:8px solid var(--orange);margin-top:22px}
+  .verdict h3{font-size:1.5rem;color:#fff;margin-bottom:10px}
+  .verdict p{color:#DEDEDE;max-width:78ch;margin:0 0 8px}
+  .verdict .quote{border-left:3px solid var(--orange);padding-left:14px;margin:14px 0;color:var(--yellow)}
+  .tablewrap{overflow-x:auto;margin-top:22px;border:1.5px solid var(--line);background:var(--paper)}
+  table{border-collapse:collapse;width:100%;font-size:.86rem}
+  .wide{min-width:980px}
+  th{background:var(--ink);color:#FCF8F5;text-align:left;padding:11px 13px;font-family:'Barlow Semi Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:.8rem;position:sticky;top:0}
+  td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:var(--row)}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+  .sev{display:inline-block;padding:3px 9px;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;white-space:nowrap}
+  .s-crit{background:var(--crit)} .s-inco{background:var(--inco)} .s-cro{background:var(--cro)}
+  .st{display:inline-block;padding:3px 9px;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;border:1.5px solid}
+  .st-ok{color:var(--ok);border-color:var(--ok)} .st-pend{color:var(--pend);border-color:var(--pend)}
+  code{font:.82em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--row);padding:1px 5px;border-radius:3px}
+  .qw{border:2.5px solid var(--ink);background:var(--paper);padding:22px;box-shadow:6px 6px 0 var(--shadow)}
+  .qw h4{font-size:1.1rem;margin-bottom:8px}
+  .qw p{margin:0;font-size:.92rem;color:var(--ink-2)}
+  ul.tight{margin:10px 0 0;padding-left:20px} ul.tight li{margin-bottom:6px;color:var(--ink-2)}
+  .badge{display:inline-flex;flex-direction:column;gap:1px;background:var(--yellow);color:#151515;border:2px solid #151515;border-radius:6px;padding:10px 14px;box-shadow:3px 3px 0 #151515;margin-top:10px}
+  .badge small{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .badge b{font-family:'Barlow Semi Condensed',sans-serif;font-size:1.7rem;line-height:1}
+  .badge em{font-style:normal;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#344648}
+  footer{padding-block:32px;color:var(--muted);font-size:.85rem}
+  a{color:var(--petrol)} :root[data-theme="dark"] a{color:#9CC6D8}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) a{color:#9CC6D8} }
+  a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  @media (max-width:600px){ th{position:static} }
+</style>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Roy Riff · royriff.com.ar · 25 de septiembre de 2026</p>
+    <h1>Auditoría de coherencia y conversión</h1>
+    <p class="sub">Qué decía la web, qué dice la decisión comercial vigente, y qué se corrigió hoy para que el sitio no diga mentiras y encaje con el esquema de remuneración que rige desde el 1 de octubre.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Resultado</p>
+    <h2>La web decía «sin interés» en nueve lugares y prometía un cupón que no era el precio real</h2>
+    <div class="grid g4">
+      <div class="card"><div class="metric">16</div><h4>Hallazgos</h4><p>Cruce de la web viva contra los precios y reglas del 25/09.</p></div>
+      <div class="card"><div class="metric">13</div><h4>Corregidos hoy</h4><p>Theme publicado, datos de Shopify, páginas y cupones.</p></div>
+      <div class="card"><div class="metric">3</div><h4>Quedan para Marcos</h4><p>Ads de Meta, Sheet de precios y datos de fábrica que faltan.</p></div>
+      <div class="card"><div class="metric">0</div><h4>«Sin interés»</h4><p>En theme, páginas, SEO y metaobjetos, verificado por API.</p></div>
+    </div>
+    <div class="verdict">
+      <h3>El diagnóstico en una frase</h3>
+      <p>Las tres capas que fijan el precio (theme, datos de producto y checkout) se habían editado por separado durante dos meses: el theme decía una cosa, el cupón del checkout otra y los T&amp;C una tercera. Hoy las tres leen del mismo dato, <code>custom.rr_precios</code>, y el checkout ya no tiene descuentos que contradigan la ficha.</p>
+      <p class="quote">Regla que quedó en el código: cada plan muestra su valor final, el efectivo se muestra en monto y se llama «precio especial», y no existe la frase «sin interés».</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Fuente de verdad</p>
+    <h2>Precios vigentes (Marcos, 25/09/2026)</h2>
+    <p class="lead">Vigentes desde el lunes 21/09. Precio de variante en Shopify = valor final en 6 cuotas. Las 3 cuotas ya no valen lo mismo que la lista: cada plan tiene su valor final por bici.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Plan</th><th>LOLA</th><th>XXXX</th></tr></thead>
+        <tbody>
+          <tr><td>6 cuotas con tarjeta</td><td class="num">6 × $550.000 · valor final $3.300.000</td><td class="num">6 × $633.333 · valor final $3.800.000</td></tr>
+          <tr><td>3 cuotas con tarjeta</td><td class="num">3 × $960.000 · valor final $2.880.000</td><td class="num">3 × $1.150.000 · valor final $3.450.000</td></tr>
+          <tr><td>Efectivo o transferencia (precio especial)</td><td class="num">$2.250.000</td><td class="num">$2.700.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead">Así se ve ahora en las tarjetas de la home y la colección:</p>
+    <div class="badge"><small>Efectivo o transferencia</small><b>$2.250.000</b><em>Precio especial</em></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Hallazgos</p>
+    <h2>Qué decía, dónde, y qué se hizo</h2>
+    <p class="lead">Severidad: <span class="sev s-crit">Mentira</span> algo falso frente al cliente · <span class="sev s-inco">Incoherencia</span> dos partes del sistema se contradicen · <span class="sev s-cro">Conversión</span> no es falso, pero vende menos.</p>
+    <div class="tablewrap">
+      <table class="wide">
+        <thead><tr><th>#</th><th>Severidad</th><th>Dónde</th><th>Evidencia (25/09, antes del fix)</th><th>Fix</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span class="sev s-crit">Mentira</span></td><td>Barra superior, hero, snippet de cuotas, carrito, «Cómo comprar», Financiación, FAQ, SEO de productos y de la página Financiación, metaobjeto de planes</td><td>«Hasta 6 cuotas sin interés» / «3 y 6 cuotas sin interés» en 9 archivos del theme publicado + <code>label = "sin interés"</code> en <code>rr_financing_plan</code> + meta descriptions. La cuota incluye el costo financiero: la frase es falsa y choca con la Ley 22.802.</td><td>Reemplazado por «n cuotas de $X · valor final $Y» en todo el sitio; label del metaobjeto vacío; SEO reescrito. Grep final del theme: 0.</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>2</td><td><span class="sev s-crit">Mentira</span></td><td>Páginas Financiación y Términos y condiciones (contenido de Shopify, no del theme)</td><td>«Transferencia bancaria: 10% de descuento sobre el precio de lista (aplicás el código TRANSFER10 en el checkout)». El precio real por transferencia es el especial (~32 % menos que la lista) y no va por código.</td><td>Ambas páginas editadas por API (backup en <code>setup/backups/pages-2026-09-25/</code>): «precio especial, el que ves publicado en la ficha de cada bici. Sin códigos ni cupones».</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>3</td><td><span class="sev s-inco">Incoherencia</span></td><td>Descuentos de Shopify</td><td>Cuatro cupones activos que contradicen el precio: <code>TRANSFERENCIA</code> (26 % sobre 2 productos → LOLA $2.442.000), <code>TRANSFER10</code> (10 %), <code>ROY5</code> y <code>VOLVE5</code> (5 %, pop-up y carrito abandonado).</td><td>Los cuatro desactivados por API con read-back. Quedan sólo vencidos (TRANSFERENCIA17/16/20, TRANSFER17), que no aplican.</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>4</td><td><span class="sev s-inco">Incoherencia</span></td><td>Pop-up de la home (<code>rr-popup</code>)</td><td>«LLEVATE 5 % OFF en tu primer pedido» con código ROY5. Un descuento sobre lista con tarjeta contradice «con tarjeta no se negocia» y el premio de lista de los vendedores (tolerancia 0,5 %).</td><td>Sección y JS eliminados del theme; bloque quitado del footer-group. Backup en <code>setup/backups/theme-2026-09-25/</code>.</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>5</td><td><span class="sev s-inco">Incoherencia</span></td><td>Precio de variante XXXX</td><td>$3.960.000 en Shopify; la lista vigente es $3.800.000.</td><td><code>productVariantsBulkUpdate</code> a $3.800.000 en las dos variantes.</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>6</td><td><span class="sev s-inco">Incoherencia</span></td><td>Modelo de cuotas del theme</td><td>Las 3 cuotas se calculaban con coeficiente 100 sobre la lista (LOLA 3 × $1.100.000). Vigente: 3 × $960.000, valor final $2.880.000.</td><td>Metafield <code>custom.rr_precios</code> (JSON con valor final por plan + efectivo) por producto; <code>rr-price-cuotas.liquid</code> lo lee y cae al esquema viejo si falta. Cargado por <code>setup/set_precios.py</code>.</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>7</td><td><span class="sev s-inco">Incoherencia</span></td><td>Metafield <code>rr_transfer_pct = 32</code> y setting <code>rr_transfer_discount_pct = 17</code></td><td>Dos vías de calcular el efectivo por porcentaje, con valores distintos, y el slider del editor limitado a 30 %.</td><td>Metafield borrado, setting eliminado del schema y de settings_data. El efectivo sólo existe como monto.</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>8</td><td><span class="sev s-cro">Conversión</span></td><td>Tarjetas de la home y de la colección, comparador</td><td>Renderizaban con <code>show_transfer: false</code>: el precio especial sólo aparecía en la PDP.</td><td>Badge amarillo «Efectivo o transferencia · $2.250.000 · precio especial» en cada tarjeta; comparador con los dos planes y el efectivo.</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>9</td><td><span class="sev s-cro">Conversión</span></td><td>Hero de la home</td><td>«Desde $550.000 × 6 cuotas sin interés · Envío gratis».</td><td>«Desde $550.000 × 6 cuotas (valor final $3.300.000) · o $2.250.000 en efectivo o transferencia · Envío gratis a todo el país».</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>10</td><td><span class="sev s-inco">Incoherencia</span></td><td>FAQ de la home «¿Puedo pagar en cuotas?»</td><td>«Pagando por transferencia tenés descuento» (la regla es «precio especial», nunca «descuento»).</td><td>«Sí: con tarjeta en 3 o 6 cuotas, con el valor final que ves en cada bici. Y si pagás en efectivo o por transferencia, tenés precio especial.»</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>11</td><td><span class="sev s-inco">Incoherencia</span></td><td>Repo del theme vs theme publicado</td><td>90 archivos distintos y 5 que sólo existían en Shopify: el disco no servía como base para editar.</td><td><code>setup/pull_theme.py</code> (nuevo) sincronizó todo y quedó commiteado como baseline (<code>294066f</code>). Los 5 archivos locales nunca publicados van a <code>_archivo/</code>.</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>12</td><td><span class="sev s-cro">Conversión</span></td><td>Barra superior</td><td>Un solo texto centrado, sin links. Engwe contesta garantía, envío y cuotas antes del primer scroll.</td><td>Sección <code>rr-topbar</code>: garantía 2 años cuadro · 1 año eléctrica / envío gratis a todo el país / 3 y 6 cuotas con tarjeta · precio especial por transferencia / WhatsApp / Instagram. Cada ítem linkea a su página; en mobile no se pierde nada (mejora sobre Engwe).</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>13</td><td><span class="sev s-cro">Conversión</span></td><td>Ficha técnica de la PDP</td><td>Tres columnas sobre fondo negro, sin cargador, luces, cuadro, asistencia ni colores.</td><td>Tabla de 2 columnas sobre fondo claro (estilo Engwe) con los grupos de RR y el «por qué importa». Campos nuevos sólo con dato de la lista de componentes de Galaxy: cargador, asistencia, luces, cuadro, protección, altura del ciclista (LOLA), colores.</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>14</td><td><span class="sev s-cro">Conversión</span></td><td>Envíos en la PDP</td><td>Los plazos y el retiro estaban sólo en la página de envíos y en el bloque de confianza de la home.</td><td>Acordeón «¿Cómo la recibo?» (<code>rr-envios</code>) después de la ficha: plazo, retiro en Yerba Buena / Palermo, armado, arrepentimiento, link a la política.</td><td><span class="st st-ok">Corregido</span></td></tr>
+          <tr><td>15</td><td><span class="sev s-inco">Incoherencia</span></td><td>Meta Ads (Biblioteca de anuncios, 19/09)</td><td>Tres anuncios activos con precios viejos en el copy: <code>2014716592490695</code> (LOLA $2.000.000 / 6 × $402.000), <code>980619621078928</code> (desde $402.000/mes), <code>1262273829402958</code> (XXXX 6 × $536.167, «Ahorrás $517.000»). El catálogo de Meta toma el precio de Shopify: ya muestra la lista nueva.</td><td>Pedir a Matías que los apague o rehaga con «cuota + valor final + precio especial», sin «sin interés» ni porcentajes.</td><td><span class="st st-pend">Marcos / Matías</span></td></tr>
+          <tr><td>16</td><td><span class="sev s-inco">Incoherencia</span></td><td>Sheet «Precios» del Registro v2, Notion 📦 Maestro, <code>setup/seed_data.json</code></td><td>Siguen con XXXX $3.960.000 y 3 cuotas = lista. El premio de lista de los vendedores compara contra esa pestaña, y <code>seed_data.json</code> tiene los precios de julio (si alguien corre el seeder pisa todo).</td><td>Actualizar la pestaña Precios (antes: congelar la liquidación de septiembre, porque el premio se recalcula contra los precios actuales) y el Maestro; marcar o borrar <code>seed_data.json</code>.</td><td><span class="st st-pend">Marcos</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Ficha técnica</p>
+    <h2>Datos que faltan de fábrica (no se inventaron)</h2>
+    <p class="lead">Se revisaron la lista de componentes de Galaxy, los manuales, las guías del display y el packing list real del contenedor. Estos campos existen en la ficha y se muestran solos cuando tengan dato; hoy están vacíos porque ninguna fuente de fábrica los trae. Pedirlos a Galaxy (LOLA = C250E, XXXX = F800E/X6).</p>
+    <div class="grid g3">
+      <div class="card"><h4>Dimensiones armada</h4><p>Largo × ancho × alto y distancia entre ejes. El manual sólo dice el rodado y la talla del cuadro (LOLA 432 mm).</p></div>
+      <div class="card"><h4>Tiempo de carga</h4><p>Las fuentes internas se contradicen: LOLA «5-6 h» / «~5 h» / «≈6 h»; XXXX «6-7 h» / «7-8 h». Sólo el cargador es dato de fábrica (2 A / 3 A), y eso es lo que se publicó.</p></div>
+      <div class="card"><h4>Pendiente máxima</h4><p>No aparece en ningún documento. Sólo el torque de la LOLA (65 N·m); el de la XXXX no figura en el BOM del JB110C.</p></div>
+      <div class="card"><h4>Carga máxima</h4><p>Sólo existe el límite del portaequipaje de la LOLA (25 kg). No hay peso máximo de ciclista para ninguna.</p></div>
+      <div class="card"><h4>Altura del ciclista (XXXX)</h4><p>Para la LOLA hay «desde 1,60 m» (marketing propio, ya publicado). Para la XXXX no hay dato.</p></div>
+      <div class="card"><h4>Contradicciones a resolver</h4><p>Peso XXXX 42 kg (fábrica) vs 40 kg (Maestro). Velocidad real XXXX 34 vs 43 km/h. El BOM de la XXXX incluye acelerador y la guía del display dice «sólo pedaleo asistido» — importa para el claim EPAC.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Engwe como referencia</p>
+    <h2>Qué se copió, qué queda propuesto y qué no copiar</h2>
+    <p class="lead">engwe.com.ar (WooCommerce, distribuidor argentino desde marzo 2026, 9 modelos entre $1,45 M y $5,5 M, showroom en Palermo y local en Acassuso). Lo bueno de su PDP es la simpleza: tabla de especificaciones, tab de envíos, descripción con fotos grandes y titulares.</p>
+    <div class="grid g3">
+      <div class="qw"><h4>Copiado hoy</h4><p>Barra superior de confianza con garantía · envíos · cuotas · WhatsApp · redes (mejorada: con links y completa en mobile). Ficha técnica como tabla de 2 columnas sobre fondo claro. Bloque de envíos dentro de la PDP.</p></div>
+      <div class="qw"><h4>Propuesto, no construido</h4><p>Bloques de feature con foto grande + titular entre la galería y la ficha (lo más vendedor de su descripción). Video de un tercero en la PDP. Badge «Más vendida» en tarjetas. Evento a GTM/Pixel en el botón de WhatsApp para optimizar Meta hacia «iniciar chat». Página de garantía explícita por componente.</p></div>
+      <div class="qw"><h4>No copiar</h4><p>Precio tachado con «-5 %» permanente (ancla que deja de significar). «Financiación 3, 6, 9 y 12 cuotas» sin valor de cuota ni total. «Bicicleta legal» sin citar norma. Cero reseñas. Restocking fee del 25 % que contradice la Ley 24.240. «Peso neto» como variación obligatoria.</p></div>
+    </div>
+    <p class="lead">Lo que Roy Riff ya hace mejor: franja «De un vistazo», reseñas verificadas, FAQ con schema, sticky de compra en mobile, upsell de garantía, metodología de autonomía explicada, testimonios con nombre y ciudad.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Verificación</p>
+    <h2>Cómo se comprobó</h2>
+    <ul class="tight">
+      <li>Theme sincronizado desde el publicado y, tras los cambios, <code>grep -ri "sin inter"</code> sobre secciones, snippets, templates, config y JS: <b>0 resultados</b> (fuera de comentarios de código).</li>
+      <li>Admin API: cupones activos = <b>ninguno</b>; páginas Financiación y T&amp;C sin «TRANSFER10» ni «sin interés»; metafields <code>rr_precios</code> con read-back en LOLA y XXXX; XXXX a $3.800.000 en ambas variantes; metaobjetos con label vacío; SEO de productos y de Financiación reescritos.</li>
+      <li>Navegador, sitio vivo, desktop y mobile (375 px): home (hero, tarjetas con badge, FAQ, sin pop-up), PDP LOLA y XXXX (3 y 6 cuotas con valor final, precio especial, ficha en tabla clara, acordeón de envíos), Financiación, carrito (<code>/cart</code>), barra superior.</li>
+      <li>Commits en el repo del theme: <code>294066f</code> sync baseline · <code>51faefb</code> precios y barra · <code>0449021</code> ficha técnica · <code>990f798</code> acordeón de envíos. Copia del parche y README en <code>Zohan/00-shared/tools/royriff/theme-patches/2026-09-25-precios-coherencia/</code>.</li>
+      <li>Para repetir un cambio de precios: editar <code>PRECIOS</code> en <code>setup/set_precios.py</code>, correr con <code>--dry</code> y después sin él. Para repetir esta auditoría en cualquier marca: skill <code>auditoria-web-coherencia</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Auditoría de coherencia y conversión · Roy Riff · 25/09/2026 · Fuentes: web viva, Admin API de Shopify, memoria de precios del 19 y 25/09, manual de vendedores v2, lista de componentes de Galaxy, engwe.com.ar (25/09).</div>
+</footer>
+
+</html>
